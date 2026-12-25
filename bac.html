@@ -2,114 +2,41 @@
 <html lang="ro">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bacalaureat | Revista de Istorie</title>
+    <meta name="description" content="Modele oficiale de subiecte pentru Bacalaureat la Istorie.">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <title>Subiecte Bacalaureat - Revista de Istorie</title>
-    <meta name="description" content="Revista de Istorie: articole, proiecte ale elevilor și subiecte pentru Bacalaureat la istorie.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://vkulkgccczdvvjweduos.supabase.co" crossorigin>
+    <link rel="stylesheet" href="css/fonturi.css">
+    <link rel="stylesheet" href="css/site.css">
+    <script src="js/setari.js"></script>
 </head>
-<body>
+<body data-pagina="bac">
+    <header id="antet"></header>
 
-    <div class="top-bar">
-        <div class="container top-bar-content">
-            <div class="citat">„Cine nu cunoaște trecutul, este condamnat să-l repete.” – <span class="autor">George Santayana</span></div>
-            <div class="top-bar-right">
-                <form class="search-box" action="rezultate-cautare.html" method="get" role="search">
-                    <input type="search" name="q" placeholder="Caută în site..." aria-label="Caută în site">
-                    <button type="submit" aria-label="Caută"><i class="fa-solid fa-magnifying-glass"></i></button>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <header class="main-header">
-        <div class="container header-content">
-            <a class="logo" href="index.html" aria-label="Revista de Istorie - prima pagină">
-                <i class="fa-solid fa-landmark logo-icon"></i>
-                <span class="logo-text"><span class="logo-sus">REVISTA</span><span class="logo-jos">DE ISTORIE</span></span>
-            </a>
-            <button type="button" class="nav-toggle" aria-label="Deschide meniul" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
-            <nav class="main-nav">
-                <ul>
-                    <li><a href="index.html">ACASĂ</a></li>
-                    <li><a href="articole.html">ARTICOLE</a></li>
-                    <li><a href="proiecte.html">PROIECTELE ELEVILOR</a></li>
-                    <li><a href="bac.html" class="active" aria-current="page">SUBIECTE BAC</a></li>
-                    <li><a href="despre.html">DESPRE REVISTĂ</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-
-    <section class="page-banner" style="background-image: linear-gradient(rgba(28, 22, 17, 0.75), rgba(28, 22, 17, 0.75)), url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&q=80&w=1400'); padding: 60px 20px; text-align: center;">
+    <section class="page-banner b-bac">
         <div class="container">
-            <h1 style="font-family: 'Cinzel', serif; font-size: 2.4rem; color: #FFFFFF; margin: 0 0 10px 0; font-weight: 700; letter-spacing: 2px;">
-                SUBIECTE BACALAUREAT ISTORIE
-            </h1>
-            
-            <div style="width: 50px; height: 1px; background: #C29B53; margin: 15px auto;"></div>
-            
-            <p style="font-family: 'Cinzel', serif; font-size: 0.95rem; color: #DCD5C9; margin: 0 0 15px 0; letter-spacing: 1px; font-weight: 600; line-height: 1.5;">
-                Modele oficiale de subiecte pentru Bacalaureat la Istorie.<br>
-                Exersează, învață și pregătește-te pentru succes!
-            </p>
-            
-            <div class="banner-divider" style="color: #C29B53;">♦</div>
+            <h1>Subiecte Bacalaureat istorie</h1>
+            <p id="text-bac">Modele oficiale de subiecte pentru Bacalaureat la Istorie.</p>
+            <div class="banner-divider" aria-hidden="true">♦</div>
         </div>
     </section>
 
-    <main class="bac-main">
-        <div class="bac-filter-grid">
-            <div>
-                <label for="yearSelect"><i class="fa-solid fa-calendar"></i> Anul</label>
-                <select class="filter-select" id="yearSelect"></select>
-            </div>
-            <div>
-                <label for="sessionSelect"><i class="fa-solid fa-file-invoice"></i> Sesiune</label>
-                <select class="filter-select" id="sessionSelect"></select>
-            </div>
-            <div>
-                <label for="titleSelect"><i class="fa-solid fa-graduation-cap"></i> Subiect / Profil</label>
-                <select class="filter-select" id="titleSelect"></select>
-            </div>
-        </div>
-        <div id="subjects-container"><p class="se-incarca">Se încarcă subiectele...</p></div>
+    <main id="continut" class="bac-main">
+        <form class="bac-filter-grid" id="filtre">
+            <label><i data-ic="calendar"></i> Anul<select id="an"></select></label>
+            <label><i data-ic="file-invoice"></i> Sesiune<select id="sesiune"></select></label>
+            <label><i data-ic="graduation-cap"></i> Subiect / profil<select id="profil"></select></label>
+            <label hidden><i data-ic="file"></i> Tip<select id="tip"></select></label>
+        </form>
+        <div id="lista"></div>
     </main>
 
-    <footer class="main-footer">
-        <div class="container footer-content">
-            <div class="footer-citat">
-                <p class="citat-text">„Istoria este învățătoarea vieții.”</p>
-                <p class="citat-autor">— Cicero</p>
-            </div>
-            <div class="footer-newsletter">
-                <h4>ABONEAZĂ-TE LA NOUTĂȚI (INDISPONIBIL)</h4>
-                <form class="newsletter-form">
-                    <input type="email" placeholder="Indisponibil temporar..." aria-label="Email" disabled>
-                    <button type="submit" disabled>ABONEAZĂ-TE</button>
-                </form>
-            </div>
-            <div class="footer-right">
-                <h4>LINKURI UTILE</h4>
-                <ul class="footer-links">
-                    <li><a href="index.html">Acasă</a></li>
-                    <li><a href="articole.html">Articole</a></li>
-                    <li><a href="proiecte.html">Proiecte Elevi</a></li>
-                    <li><a href="bac.html">Subiecte BAC</a></li>
-                    <li><a href="despre.html">Despre revistă</a></li>
-                </ul>
-                <p class="copyright">&copy; 2026 Revista de Istorie. Toate drepturile rezervate.</p>
-            </div>
-        </div>
-    </footer>
-
-    <script src="js/vendor/supabase.js"></script>
+    <footer id="subsol" class="main-footer"></footer>
     <script src="js/config.js"></script>
-    <script src="js/common.js"></script>
+    <script src="js/icoane-public.js"></script>
+    <script src="js/text.js"></script>
+    <script src="js/site.js"></script>
     <script src="js/bac.js"></script>
 </body>
 </html>

@@ -2,141 +2,41 @@
 <html lang="ro">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Despre revistă | Revista de Istorie</title>
+    <meta name="description" content="Cine suntem și cine realizează Revista de Istorie.">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <title>Despre revistă - Revista de Istorie</title>
-    <meta name="description" content="Revista de Istorie: articole, proiecte ale elevilor și subiecte pentru Bacalaureat la istorie.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://vkulkgccczdvvjweduos.supabase.co" crossorigin>
+    <link rel="stylesheet" href="css/fonturi.css">
+    <link rel="stylesheet" href="css/site.css">
+    <script src="js/setari.js"></script>
 </head>
-<body>
+<body data-pagina="despre">
+    <header id="antet"></header>
 
-    <div class="top-bar">
-        <div class="container top-bar-content">
-            <div class="citat">„Cine nu cunoaște trecutul, este condamnat să-l repete.” – <span class="autor">George Santayana</span></div>
-            <div class="top-bar-right">
-                <form class="search-box" action="rezultate-cautare.html" method="get" role="search">
-                    <input type="search" name="q" placeholder="Caută în site..." aria-label="Caută în site">
-                    <button type="submit" aria-label="Caută"><i class="fa-solid fa-magnifying-glass"></i></button>
-                </form>
+    <main id="continut" class="despre">
+        <h1>Despre revistă</h1>
+        <div class="despre-rand">
+            <div>
+                <h2>Cine suntem?</h2>
+                <p>Revista de Istorie s-a născut dintr-o inițiativă educațională modernă, având scopul de a aduce mai aproape de tineri studiul trecutului prin metode interactive și accesibile. Ne propunem să fim atât o platformă culturală de informare, cât și un sprijin real pentru elevii de liceu.</p>
+                <p>Aici adunăm la un loc cele mai bune lucrări și proiecte de cercetare realizate de elevi pentru diverse olimpiade și concursuri, oferindu-le vizibilitatea pe care o merită. De asemenea, punem la dispoziție materiale valoroase pentru pregătirea examenului național de Bacalaureat.</p>
             </div>
+            <img src="assets/despre.webp" width="1100" height="733" alt="Cărți vechi și studiu">
         </div>
-    </div>
-
-    <header class="main-header">
-        <div class="container header-content">
-            <a class="logo" href="index.html" aria-label="Revista de Istorie - prima pagină">
-                <i class="fa-solid fa-landmark logo-icon"></i>
-                <span class="logo-text"><span class="logo-sus">REVISTA</span><span class="logo-jos">DE ISTORIE</span></span>
-            </a>
-            <button type="button" class="nav-toggle" aria-label="Deschide meniul" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
-            <nav class="main-nav">
-                <ul>
-                    <li><a href="index.html">ACASĂ</a></li>
-                    <li><a href="articole.html">ARTICOLE</a></li>
-                    <li><a href="proiecte.html">PROIECTELE ELEVILOR</a></li>
-                    <li><a href="bac.html">SUBIECTE BAC</a></li>
-                    <li><a href="despre.html" class="active" aria-current="page">DESPRE REVISTĂ</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-
-<main style="max-width: 1200px; margin: 40px auto; padding: 0 20px; font-family: 'Inter', sans-serif;">
-    
-    <!-- Titlu Pagina -->
-    <div style="text-align: center; margin-bottom: 50px;">
-        <h2 style="font-family: 'Cinzel', serif; color: #1C1611; font-size: 2.4rem; letter-spacing: 1px; margin-bottom: 10px;">DESPRE REVISTĂ</h2>
-        <div style="width: 60px; height: 2px; background: #C29B53; margin: 15px auto;"></div>
-    </div>
-
-    <!-- 1. GRID-UL CU TEXT ȘI POZA FRUMOASĂ -->
-    <div class="about-grid-row" style="display: flex; gap: 50px; align-items: center; margin-bottom: 60px; flex-wrap: wrap;">
-        
-        <!-- Caseta cu Textul Prezentării -->
-        <div style="flex: 1; min-width: 300px;">
-            <h3 style="font-family: 'Cinzel', serif; color: #C29B53; font-size: 1.6rem; margin-top: 0; margin-bottom: 20px; border-bottom: 1px solid #DCD5C9; padding-bottom: 10px;">Cine suntem?</h3>
-            <p style="color: #443C35; line-height: 1.7; font-size: 0.95rem; text-align: justify; margin-bottom: 15px;">
-                Revista de Istorie s-a născut dintr-o inițiativă educațională modernă, având scopul de a aduce mai aproape de tineri studiul trecutului prin metode interactive și accesibile. Ne propunem să fim atât o platformă culturală de informare, cât și un sprijin real pentru elevii de liceu.
-            </p>
-            <p style="color: #443C35; line-height: 1.7; font-size: 0.95rem; text-align: justify; margin-bottom: 0;">
-                Aici adunăm la un loc cele mai bune lucrări și proiecte de cercetare realizate de elevi pentru diverse olimpiade și concursuri, oferindu-le vizibilitatea pe care o merită. De asemenea, punem la dispoziție materiale valoroase pentru pregătirea examenului național de Bacalaureat.
-            </p>
-        </div>
-
-        <!-- Caseta cu POZA DE PREZENTARE -->
-        <div style="flex: 1; min-width: 300px;">
-            <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&q=80&w=800" 
-                 alt="Cărți vechi și studiu" 
-                 style="width: 100%; height: 380px; object-fit: cover; border-radius: 4px; border: 1px solid #DCD5C9; box-shadow: 0 4px 15px rgba(0,0,0,0.05); display: block;">
-        </div>
-
-    </div>
-
-    <!-- 2. SECȚIUNEA ECHIPĂ CU ANIMAȚIE LA HOVER -->
-    <div style="background: #ffffff; border: 1px solid #DCD5C9; padding: 50px 30px; border-radius: 4px; margin-bottom: 40px;">
-        <h3 style="font-family: 'Cinzel', serif; color: #1C1611; font-size: 1.6rem; margin-top: 0; margin-bottom: 40px; text-align: center; letter-spacing: 1px;">ECHIPA DE REALIZARE</h3>
-        
-        <div style="display: flex; gap: 30px; justify-content: center; flex-wrap: wrap;">
-            
-            <!-- Card Dezvoltator (Cu stilurile de animație din JavaScript de mai jos) -->
-            <div class="team-card">
-                
-                <div style="width: 70px; height: 70px; background: #1C1611; color: #C29B53; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px auto; font-size: 1.6rem; border: 1px solid #C29B53;">
-                    <i class="fa-solid fa-code"></i>
-                </div>
-                <h4 style="font-family: 'Cinzel', serif; color: #1C1611; margin: 0 0 6px 0; font-size: 1.15rem; font-weight: 600;">Dezvoltare Software</h4>
-                <span style="color: #C29B53; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 15px;">Tehnologie & UI Design</span>
-                <p style="color: #77706A; font-size: 0.85rem; line-height: 1.5; margin: 0;">Responsabilă cu arhitectura bazei de date Supabase, implementarea sistemelor de căutare și designul interactiv.</p>
+        <section class="echipa">
+            <h2>Echipa de realizare</h2>
+            <div>
+                <article class="team-card"><span><i data-ic="code"></i></span><h3>Dezvoltare Software</h3><p class="auriu">Tehnologie &amp; UI Design</p><p>Responsabilă cu arhitectura bazei de date Supabase, implementarea sistemelor de căutare și designul interactiv.</p></article>
+                <article class="team-card"><span><i data-ic="book-open"></i></span><h3>Conținut &amp; Resurse</h3><p class="auriu">Cercetare Istorică</p><p>Grup de elevi pasionați și profesori coordonatori care asigură corectitudinea materialelor și selectează proiectele publicate.</p></article>
             </div>
+        </section>
+    </main>
 
-            <!-- Card Coordonatori / Editori -->
-            <div class="team-card">
-                
-                <div style="width: 70px; height: 70px; background: #1C1611; color: #C29B53; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px auto; font-size: 1.6rem; border: 1px solid #C29B53;">
-                    <i class="fa-solid fa-book-open"></i>
-                </div>
-                <h4 style="font-family: 'Cinzel', serif; color: #1C1611; margin: 0 0 6px 0; font-size: 1.15rem; font-weight: 600;">Conținut & Resurse</h4>
-                <span style="color: #C29B53; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 15px;">Cercetare Istorică</span>
-                <p style="color: #77706A; font-size: 0.85rem; line-height: 1.5; margin: 0;">Grup de elevi pasionați și profesori coordonatori care asigură corectitudinea materialelor și selectează proiectele publicate.</p>
-            </div>
-
-        </div>
-    </div>
-</main>
-
-    <footer class="main-footer">
-        <div class="container footer-content">
-            <div class="footer-citat">
-                <p class="citat-text">„Istoria este învățătoarea vieții.”</p>
-                <p class="citat-autor">— Cicero</p>
-            </div>
-            <div class="footer-newsletter">
-                <h4>ABONEAZĂ-TE LA NOUTĂȚI (INDISPONIBIL)</h4>
-                <form class="newsletter-form">
-                    <input type="email" placeholder="Indisponibil temporar..." aria-label="Email" disabled>
-                    <button type="submit" disabled>ABONEAZĂ-TE</button>
-                </form>
-            </div>
-            <div class="footer-right">
-                <h4>LINKURI UTILE</h4>
-                <ul class="footer-links">
-                    <li><a href="index.html">Acasă</a></li>
-                    <li><a href="articole.html">Articole</a></li>
-                    <li><a href="proiecte.html">Proiecte Elevi</a></li>
-                    <li><a href="bac.html">Subiecte BAC</a></li>
-                    <li><a href="despre.html">Despre revistă</a></li>
-                </ul>
-                <p class="copyright">&copy; 2026 Revista de Istorie. Toate drepturile rezervate.</p>
-            </div>
-        </div>
-    </footer>
-
-    <script src="js/vendor/supabase.js"></script>
+    <footer id="subsol" class="main-footer"></footer>
     <script src="js/config.js"></script>
-    <script src="js/common.js"></script>
+    <script src="js/icoane-public.js"></script>
+    <script src="js/text.js"></script>
+    <script src="js/site.js"></script>
 </body>
 </html>

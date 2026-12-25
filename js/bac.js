@@ -1,41 +1,32 @@
-/* Subiecte BAC: filtre construite din subiectele publicate și grupare pe ani. */
-(function () {
+/* Resurse pentru Bacalaureat, filtrate și grupate pe ani. */
+(async function () {
     'use strict';
-    const R = window.Revista;
-    const $ = id => document.getElementById(id);
-    let subiecte = [];
-
-    function umple(id, toate, optiuni) {
-        $(id).innerHTML = `<option value="">${toate}</option>` +
-            optiuni.map(v => `<option value="${R.esc(v)}">${R.esc(v)}</option>`).join('');
-    }
-    const unice = camp => [...new Set(subiecte.map(s => String(s[camp] ?? '').trim()).filter(Boolean))];
-
+    const R = window.Revista, { esc, ic } = R, $ = id => document.getElementById(id), zona = $('lista');
+    R.titluPagina('Subiecte BAC');
+    R.setariGata.then(s => { $('text-bac').textContent = s.acasa.text_bac; });
+    zona.innerHTML = R.schelet(2);
+    let l;
+    try { l = await R.incarca('subiecte_bac'); } catch (e) { return R.eroare(zona, e); }
+    const val = c => [...new Set(l.map(s => String(s[c] ?? '').trim()).filter(Boolean))];
+    const umple = (id, toate, o) => { $(id).innerHTML = `<option value="">${toate}</option>` + o.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join(''); };
+    const ro = (a, b) => a.localeCompare(b, 'ro');
+    umple('an', 'Toți anii', val('an').sort((a, b) => b - a).map(v => [v, v]));
+    umple('sesiune', 'Toate sesiunile', val('sesiune').sort(ro).map(v => [v, v]));
+    umple('profil', 'Toate subiectele', val('profil').sort(ro).map(v => [v, v]));
+    umple('tip', 'Toate tipurile', val('tip').map(v => [v, R.TIP_BAC[v] || v]));
+    $('tip').closest('label').hidden = val('tip').length < 2;
     function afiseaza() {
-        const an = $('yearSelect').value, ses = $('sessionSelect').value, titlu = $('titleSelect').value;
-        const egal = (camp, v) => !v || String(camp ?? '').trim() === v;
-        const lista = subiecte.filter(s => egal(s.an, an) && egal(s.sesiune, ses) && egal(s.profil, titlu));
-        const zona = $('subjects-container');
-        if (lista.length === 0) return R.afiseazaGol(zona, 'Nu a fost găsit niciun subiect conform filtrelor selectate.');
-        const ani = [...new Set(lista.map(s => s.an))].sort((a, b) => b - a);
-        zona.innerHTML = ani.map(a => `
-            <div class="year-separator"><span>${R.esc(a)}</span></div>
-            <div class="subjects-grid">${lista.filter(s => s.an === a).map(s => `
-                <a class="subject-card" href="${R.linkSubiect(s)}">
-                    <h4>${R.esc(s.profil || 'BAC Istorie')}</h4>
-                    <p><i class="fa-solid ${R.normalizeaza(s.sesiune).includes('model') ? 'fa-file-lines' : 'fa-calendar-days'}"></i> ${R.esc(s.sesiune)}</p>
-                </a>`).join('')}
-            </div>`).join('');
+        const x = l.filter(s => ['an', 'sesiune', 'profil', 'tip'].every(c => !$(c).value || String(s[c] ?? '').trim() === $(c).value));
+        if (!x.length) {
+            if (!l.length) return R.gol(zona, 'Primele resurse apar în curând');
+            R.gol(zona, 'Niciun subiect găsit', 'Alege alt an sau altă sesiune.', '<button type="button" class="btn">Șterge filtrele</button>');
+            return zona.querySelector('button').addEventListener('click', () => { $('filtre').reset(); afiseaza(); });
+        }
+        const ani = [...new Set(x.map(s => s.an || 0))].sort((a, b) => b - a);
+        zona.innerHTML = ani.map(a => `<h2 class="year-separator">${a || 'Resurse generale'}</h2><div class="subjects-grid">${x.filter(s => (s.an || 0) === a).map(s => `<a class="subject-card" href="${R.linkSubiect(s)}"><h3>${esc(s.profil || 'BAC Istorie')}</h3>
+            <p>${ic(R.normalizeaza(s.sesiune).includes('model') ? 'file-lines' : 'calendar-days')} ${esc([s.sesiune, s.tip && s.tip !== 'subiect' ? R.TIP_BAC[s.tip] : ''].filter(Boolean).join(' · ') || s.descriere || '')}</p></a>`).join('')}</div>`).join('');
     }
-
-    document.addEventListener('DOMContentLoaded', async () => {
-        try { subiecte = await R.incarcaTabel('subiecte_bac'); }
-        catch (err) { return R.afiseazaEroare($('subjects-container'), err); }
-        const ro = (a, b) => a.localeCompare(b, 'ro');
-        umple('yearSelect', 'Toți anii', unice('an').sort((a, b) => b - a));
-        umple('sessionSelect', 'Toate sesiunile', unice('sesiune').sort(ro));
-        umple('titleSelect', 'Toate subiectele', unice('profil').sort(ro));
-        ['yearSelect', 'sessionSelect', 'titleSelect'].forEach(id => $(id).addEventListener('change', afiseaza));
-        afiseaza();
-    });
+    $('filtre').addEventListener('input', afiseaza);
+    $('filtre').addEventListener('submit', e => e.preventDefault());
+    afiseaza();
 })();

@@ -2,119 +2,26 @@
 <html lang="ro">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Subiect | Revista de Istorie</title>
+    <meta name="description" content="Subiect pentru Bacalaureat la istorie.">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <title>Vizualizare Subiect - Revista de Istorie</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        * { box-sizing: border-box; }
-        body, html {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            height: 100%;
-            font-family: 'Inter', sans-serif;
-            background-color: #FAF6F0;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* Bara de sus custom */
-        .pdf-header {
-            background-color: #1C1611;
-            color: #FFFFFF;
-            padding: 15px 25px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 2px solid #C29B53;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            z-index: 10;
-        }
-
-        .pdf-title {
-            font-family: 'Cinzel', serif;
-            font-size: 1.1rem;
-            color: #FAF6F0;
-            margin: 0;
-            letter-spacing: 1px;
-        }
-
-        .btn-download {
-            background-color: #C29B53;
-            color: #1C1611;
-            border: none;
-            padding: 10px 18px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            border-radius: 4px;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.2s ease;
-        }
-
-        .btn-download:hover {
-            background-color: #E0B86F;
-            transform: translateY(-2px);
-        }
-
-        .pdf-inapoi { color: #C29B53; font-size: 1.2rem; padding: 6px 14px 6px 0; }
-        .pdf-title { flex: 1; }
-        [hidden] { display: none !important; }
-        .stare-mesaj { color: #FAF6F0; text-align: center; padding: 60px 20px; }
-        .stare-mesaj button, .stare-mesaj a { background: #C29B53; color: #1C1611; border: 0; border-radius: 4px; padding: 10px 18px; margin-top: 15px; font-weight: 600; cursor: pointer; display: inline-block; text-decoration: none; }
-        .anunt-copie { background: #5C1E18; color: #fff; text-align: center; padding: 8px 14px; font-size: .85rem; }
-
-        /* Containerul pentru PDF */
-        .pdf-container {
-            flex: 1;
-            width: 100%;
-            height: 100%;
-            background: #525659; /* Culoarea standard a cititoarelor PDF */
-            overflow: auto;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-            display: block;
-        }
-
-        @media (max-width: 600px) {
-            .pdf-header {
-                padding: 12px 15px;
-                gap: 10px;
-            }
-            .pdf-title {
-                font-size: 0.85rem;
-            }
-            .btn-download {
-                padding: 8px 12px;
-                font-size: 0.75rem;
-                white-space: nowrap;
-            }
-        }
-    </style>
+    <link rel="preconnect" href="https://vkulkgccczdvvjweduos.supabase.co" crossorigin>
+    <link rel="stylesheet" href="css/fonturi.css">
+    <link rel="stylesheet" href="css/site.css">
+    <script src="js/setari.js"></script>
 </head>
-<body>
-
+<body data-pagina="vizualizare-subiect" class="pagina-document">
     <header class="pdf-header">
-        <a href="bac.html" class="pdf-inapoi" aria-label="Înapoi la subiecte"><i class="fa-solid fa-arrow-left"></i></a>
-        <h1 class="pdf-title" id="document-title">Se încarcă subiectul...</h1>
-        <a id="download-button" class="btn-download" hidden><i class="fa-solid fa-cloud-arrow-down"></i> DESCARCĂ</a>
+        <a class="pdf-inapoi" href="bac.html" aria-label="Înapoi la subiecte"><i data-ic="arrow-left"></i></a>
+        <h1 id="titlu-document">Se încarcă subiectul...</h1>
+        <a class="btn" id="descarca" hidden><i data-ic="cloud-arrow-down"></i> Descarcă</a>
     </header>
-    <div class="pdf-container" id="pdf-container"></div>
-
-    <script src="js/vendor/supabase.js"></script>
+    <main class="pdf-container" id="document"></main>
     <script src="js/config.js"></script>
-    <script src="js/common.js"></script>
+    <script src="js/icoane-public.js"></script>
+    <script src="js/text.js"></script>
+    <script src="js/site.js"></script>
     <script src="js/vizualizare.js"></script>
 </body>
 </html>

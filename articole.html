@@ -2,160 +2,50 @@
 <html lang="ro">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Articole | Revista de Istorie</title>
+    <meta name="description" content="Articole de istorie, pe categorii.">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <title>Articole de Istorie - Revista de Istorie</title>
-    <meta name="description" content="Revista de Istorie: articole, proiecte ale elevilor și subiecte pentru Bacalaureat la istorie.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://vkulkgccczdvvjweduos.supabase.co" crossorigin>
+    <link rel="stylesheet" href="css/fonturi.css">
+    <link rel="stylesheet" href="css/site.css">
+    <script src="js/setari.js"></script>
 </head>
-<body>
+<body data-pagina="articole">
+    <header id="antet"></header>
 
-    <div class="top-bar">
-        <div class="container top-bar-content">
-            <div class="citat">„Cine nu cunoaște trecutul, este condamnat să-l repete.” – <span class="autor">George Santayana</span></div>
-            <div class="top-bar-right">
-                <form class="search-box" action="rezultate-cautare.html" method="get" role="search">
-                    <input type="search" name="q" placeholder="Caută în site..." aria-label="Caută în site">
-                    <button type="submit" aria-label="Caută"><i class="fa-solid fa-magnifying-glass"></i></button>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <header class="main-header">
-        <div class="container header-content">
-            <a class="logo" href="index.html" aria-label="Revista de Istorie - prima pagină">
-                <i class="fa-solid fa-landmark logo-icon"></i>
-                <span class="logo-text"><span class="logo-sus">REVISTA</span><span class="logo-jos">DE ISTORIE</span></span>
-            </a>
-            <button type="button" class="nav-toggle" aria-label="Deschide meniul" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
-            <nav class="main-nav">
-                <ul>
-                    <li><a href="index.html">ACASĂ</a></li>
-                    <li><a href="articole.html" class="active" aria-current="page">ARTICOLE</a></li>
-                    <li><a href="proiecte.html">PROIECTELE ELEVILOR</a></li>
-                    <li><a href="bac.html">SUBIECTE BAC</a></li>
-                    <li><a href="despre.html">DESPRE REVISTĂ</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-
-    <!-- BANNER PAGINĂ: ARTICOLE DE ISTORIE -->
-    <section class="page-banner" style="background-image: linear-gradient(rgba(28, 22, 17, 0.75), rgba(28, 22, 17, 0.75)), url('https://images.unsplash.com/photo-1447958272669-9c562446304f?auto=format&fit=crop&q=80&w=1400');">
+    <section class="page-banner b-articole">
         <div class="container">
-            <h2>ARTICOLE DE ISTORIE</h2>
-            <div class="banner-divider">♦</div>
+            <h1>Articole de istorie</h1>
+            <div class="banner-divider" aria-hidden="true">♦</div>
         </div>
     </section>
 
-    <!-- SECTIUNE FILTRE ȘI CONȚINUT -->
-    <div class="container articles-page-wrapper">
-        
-       <div class="filter-search-bar">
-    <div class="filter-search-input">
-        <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="search" id="cautare-articol" placeholder="Caută un articol..." aria-label="Caută un articol">
-    </div>
-    
-    <div class="categories-slider-wrapper">
-        <button class="slider-arrow prev-arrow" id="slide-left" type="button" aria-label="Categoriile anterioare" hidden>
-            <i class="fa-solid fa-chevron-left"></i>
-        </button>
-        
-        <div class="filter-tags" id="dynamic-categories-list">
-            
+    <main id="continut" class="container pagina">
+        <div class="filter-search-bar">
+            <label class="camp-cautare"><i data-ic="magnifying-glass"></i><input type="search" id="cauta" placeholder="Caută un articol..." aria-label="Caută un articol"></label>
+            <div class="filter-tags" id="filtre-categorii" role="group" aria-label="Categorii"></div>
         </div>
-        
-        <button class="slider-arrow next-arrow" id="slide-right" type="button" aria-label="Categoriile următoare">
-            <i class="fa-solid fa-chevron-right"></i>
-        </button>
-    </div>
-
-        </div>
-
-        <!-- STRUCTURA PE DOUĂ COLOANE -->
         <div class="main-content-layout">
-            
-            <!-- STÂNGA: Articol Recomandat + Grila de Articole -->
-            <div class="left-articles-column">
-                
-                <!-- Articolul Recomandat din Pagina de Articole -->
-
-                <div class="featured-article-horizontal" id="articol-recomandat" hidden></div>
-
-                <div class="section-sub-title">
-                    <h3>TOATE ARTICOLELE</h3>
-                </div>
-
-                <!-- Grila de Articole de pe Pagina 2 (2 coloane x 3 rânduri) -->
-                <div class="inner-articles-grid" id="grila-articole"><p class="se-incarca">Se încarcă articolele...</p></div>
-                <div class="pagination" id="paginare-articole"></div>
-
+            <div>
+                <div class="featured-article-horizontal" id="recomandat" hidden></div>
+                <h2 class="section-sub-title" id="titlu-lista">Toate articolele</h2>
+                <div class="inner-articles-grid" id="lista"></div>
+                <nav class="pagination" id="paginare" aria-label="Pagini"></nav>
             </div>
-
-            <!-- DREAPTA: Sidebar (Articole Populare, Categorii, Etichete, Citat) -->
             <aside class="right-sidebar-column">
-                
-                 <div class="sidebar-widget">
-                    <h3>ARTICOLE POPULARE</h3>
-                     <div class="widget-divider"></div>
-                    <div class="pop-articles-list" id="lista-articole-populare-sidebar"></div>
-                </div>
-
-                <!-- Secțiunea Categorii -->
-                <div class="sidebar-widget">
-    <h3>CATEGORII</h3>
-    <div class="widget-divider"></div>
-    <ul class="categories-list" id="lista-categorii-public">
-        </ul>
-</div>
-
-                <!-- Citatul stilizat din Sidebar -->
-                <div class="sidebar-quote-box">
-                    <p class="quote-text">„Istoria este învățătoarea vieții.”</p>
-                    <p class="quote-author">— Cicero</p>
-                </div>
-
+                <section class="sidebar-widget"><h2>Articole populare</h2><div class="pop-articles-list" id="populare"></div></section>
+                <section class="sidebar-widget"><h2>Categorii</h2><ul class="categories-list" id="categorii"></ul></section>
+                <blockquote class="sidebar-quote-box" id="citat-lateral"></blockquote>
             </aside>
-
         </div>
-    </div>
+    </main>
 
-    <footer class="main-footer">
-        <div class="container footer-content">
-            <div class="footer-citat">
-                <p class="citat-text">„Istoria este învățătoarea vieții.”</p>
-                <p class="citat-autor">— Cicero</p>
-            </div>
-            <div class="footer-newsletter">
-                <h4>ABONEAZĂ-TE LA NOUTĂȚI (INDISPONIBIL)</h4>
-                <form class="newsletter-form">
-                    <input type="email" placeholder="Indisponibil temporar..." aria-label="Email" disabled>
-                    <button type="submit" disabled>ABONEAZĂ-TE</button>
-                </form>
-            </div>
-            <div class="footer-right">
-                <h4>LINKURI UTILE</h4>
-                <ul class="footer-links">
-                    <li><a href="index.html">Acasă</a></li>
-                    <li><a href="articole.html">Articole</a></li>
-                    <li><a href="proiecte.html">Proiecte Elevi</a></li>
-                    <li><a href="bac.html">Subiecte BAC</a></li>
-                    <li><a href="despre.html">Despre revistă</a></li>
-                </ul>
-                <p class="copyright">&copy; 2026 Revista de Istorie. Toate drepturile rezervate.</p>
-            </div>
-        </div>
-    </footer>
-
-    <script src="js/vendor/supabase.js"></script>
+    <footer id="subsol" class="main-footer"></footer>
     <script src="js/config.js"></script>
-    <script src="js/common.js"></script>
+    <script src="js/icoane-public.js"></script>
+    <script src="js/text.js"></script>
+    <script src="js/site.js"></script>
     <script src="js/articole.js"></script>
 </body>
 </html>

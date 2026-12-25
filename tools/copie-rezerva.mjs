@@ -7,8 +7,8 @@ const ia = nume => config.match(new RegExp(`${nume}:\\s*"([^"]+)"`))[1];
 const url = ia('SUPABASE_URL'), cheie = ia('SUPABASE_KEY');
 
 const tabele = {};
-for (const t of ['articole', 'categorii', 'proiecte', 'subiecte_bac']) {
-    const r = await fetch(`${url}/rest/v1/${t}?select=*&order=id.desc`, { headers: { apikey: cheie } });
+for (const t of ['articole', 'categorii', 'proiecte', 'subiecte_bac', 'setari']) {
+    const r = await fetch(`${url}/rest/v1/${t}?select=*${t === 'setari' ? '' : '&order=id.desc'}`, { headers: { apikey: cheie } });
     if (!r.ok) throw new Error(`${t}: HTTP ${r.status}. Verifică dacă proiectul Supabase este în pauză.`);
     tabele[t] = await r.json();
 }

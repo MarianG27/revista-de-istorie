@@ -1,5 +1,5 @@
 {
- "salvat_la": "2026-12-25T15:13:13.199Z",
+ "salvat_la": "2026-12-25T17:43:52.466Z",
  "tabele": {
   "articole": [
    {
@@ -11,7 +11,12 @@
     "categorie": "DEMO",
     "id": 46,
     "recomandat": true,
-    "vizualizari": 0
+    "vizualizari": 0,
+    "status": "publicat",
+    "publicat_la": "2026-09-10T07:41:37.139541+00:00",
+    "actualizat_la": "2026-09-10T07:41:37.139541+00:00",
+    "descriere": null,
+    "rezumat": "2jiajwdaw"
    },
    {
     "titlu": "Domnia lui Ștefan cel Mare: Diplomație și Război la Dunăre",
@@ -22,7 +27,12 @@
     "categorie": "Istoria Românilor",
     "id": 33,
     "recomandat": false,
-    "vizualizari": 8
+    "vizualizari": 8,
+    "status": "publicat",
+    "publicat_la": "2026-07-09T19:52:07.247391+00:00",
+    "actualizat_la": "2026-07-09T19:52:07.247391+00:00",
+    "descriere": null,
+    "rezumat": "Ștefan cel Mare, domnitorul Moldovei timp de aproape jumătate de secol, a rămas în conștiința poporului român drept un simbol al rezistenței antiotomane. Însă succesul său nu s-a datorat doar victoriilor pe câmpul de luptă, ci și unei strategii diplomatice ext"
    },
    {
     "titlu": "Alexandru cel Mare și Tactica Falangei Macedonene",
@@ -33,7 +43,12 @@
     "categorie": "Antichitate",
     "id": 32,
     "recomandat": false,
-    "vizualizari": 2
+    "vizualizari": 2,
+    "status": "publicat",
+    "publicat_la": "2026-07-09T19:49:19.75049+00:00",
+    "actualizat_la": "2026-07-09T19:49:19.75049+00:00",
+    "descriere": null,
+    "rezumat": "Cum a reușit un tânăr rege de doar 20 de ani să îngenuncheze cel mai mare imperiu al vremii sale? Secretul lui Alexandru cel Mare a stat în geniul său strategic și în perfecționarea unei arme moștenite de la tatăl său, Filip al II-lea: falanga macedoneană. Spr"
    },
    {
     "titlu": "Industrializarea și Ascensiunea Marilor Orașe Europene",
@@ -44,7 +59,12 @@
     "categorie": "Istoria Modernă",
     "id": 31,
     "recomandat": false,
-    "vizualizari": 3
+    "vizualizari": 3,
+    "status": "publicat",
+    "publicat_la": "2026-07-09T19:46:47.354751+00:00",
+    "actualizat_la": "2026-07-09T19:46:47.354751+00:00",
+    "descriere": null,
+    "rezumat": "Secolul al XIX-lea a transformat complet fața omenirii odată cu declanșarea Revoluției Industriale. Trecerea de la o economie agrară, bazată pe munca manuală în sate, la o producție de masă concentrată în fabrici a redesenat harta demografică a Europei. Invenț"
    },
    {
     "titlu": "Secretele Legiunilor Romane: Disciplină și Tehnologie",
@@ -55,7 +75,12 @@
     "categorie": "Antichitate",
     "id": 30,
     "recomandat": false,
-    "vizualizari": 3
+    "vizualizari": 3,
+    "status": "publicat",
+    "publicat_la": "2026-07-09T19:44:52.71186+00:00",
+    "actualizat_la": "2026-07-09T19:44:52.71186+00:00",
+    "descriere": null,
+    "rezumat": "Imperiul Roman nu a fost construit doar pe curaj, ci pe o mașinărie militară perfect unsă. Succesul legiunilor romane s-a bazat pe o combinație unică de disciplină de fier, tactici revoluționare și inovații tehnologice avansate pentru acea vreme. Fiecare solda"
    }
   ],
   "categorii": [
@@ -88,7 +113,11 @@
     "fisier_url": "https://vkulkgccczdvvjweduos.supabase.co/storage/v1/object/public/imagini-articole/proiecte/documente/0.6219685677535715.avif",
     "imagine_url": "https://vkulkgccczdvvjweduos.supabase.co/storage/v1/object/public/imagini-articole/proiecte/coperte/0.3834557850261946.avif",
     "premiu": "Premiu I",
-    "proiect_deosebit": false
+    "proiect_deosebit": false,
+    "status": "publicat",
+    "publicat_la": "2026-07-09T20:35:31.703032+00:00",
+    "actualizat_la": "2026-07-09T20:35:31.703032+00:00",
+    "descriere": null
    },
    {
     "id": 14,
@@ -101,7 +130,11 @@
     "fisier_url": "https://vkulkgccczdvvjweduos.supabase.co/storage/v1/object/public/imagini-articole/proiecte/documente/0.10873287473450621.avif",
     "imagine_url": "https://vkulkgccczdvvjweduos.supabase.co/storage/v1/object/public/imagini-articole/proiecte/coperte/0.34868505152647744.avif",
     "premiu": "",
-    "proiect_deosebit": false
+    "proiect_deosebit": false,
+    "status": "publicat",
+    "publicat_la": "2026-07-09T19:59:27.747877+00:00",
+    "actualizat_la": "2026-07-09T19:59:27.747877+00:00",
+    "descriere": null
    },
    {
     "id": 12,
@@ -114,7 +147,11 @@
     "fisier_url": "https://vkulkgccczdvvjweduos.supabase.co/storage/v1/object/public/imagini-articole/proiecte/documente/0.395074882625862.avif",
     "imagine_url": "https://vkulkgccczdvvjweduos.supabase.co/storage/v1/object/public/imagini-articole/proiecte/coperte/0.38915307958115464.avif",
     "premiu": "Premiu I",
-    "proiect_deosebit": true
+    "proiect_deosebit": true,
+    "status": "publicat",
+    "publicat_la": "2026-07-09T19:55:47.993832+00:00",
+    "actualizat_la": "2026-07-09T19:55:47.993832+00:00",
+    "descriere": null
    }
   ],
   "subiecte_bac": [
@@ -125,7 +162,12 @@
     "sesiune": "Model Oficial",
     "profil": "Subiect Bac Istorie",
     "fisier_url": "https://vkulkgccczdvvjweduos.supabase.co/storage/v1/object/public/imagini-articole/subiecte_bac/0.28829055890587807.pdf",
-    "titlu": null
+    "titlu": null,
+    "status": "publicat",
+    "publicat_la": "2026-07-09T20:02:57.083276+00:00",
+    "actualizat_la": "2026-07-09T20:02:57.083276+00:00",
+    "descriere": null,
+    "tip": "subiect"
    },
    {
     "id": 7,
@@ -134,7 +176,12 @@
     "sesiune": "Sesiunea Iunie",
     "profil": "Subiect Bac Istorie",
     "fisier_url": "https://vkulkgccczdvvjweduos.supabase.co/storage/v1/object/public/imagini-articole/subiecte_bac/0.09597519735433657.pdf",
-    "titlu": null
+    "titlu": null,
+    "status": "publicat",
+    "publicat_la": "2026-07-09T20:02:25.776753+00:00",
+    "actualizat_la": "2026-07-09T20:02:25.776753+00:00",
+    "descriere": null,
+    "tip": "subiect"
    },
    {
     "id": 6,
@@ -143,8 +190,14 @@
     "sesiune": "Model Oficial",
     "profil": "Subiect Bac Istorie",
     "fisier_url": "https://vkulkgccczdvvjweduos.supabase.co/storage/v1/object/public/imagini-articole/subiecte_bac/0.7223168789177958.pdf",
-    "titlu": null
+    "titlu": null,
+    "status": "publicat",
+    "publicat_la": "2026-07-09T20:01:26.909707+00:00",
+    "actualizat_la": "2026-07-09T20:01:26.909707+00:00",
+    "descriere": null,
+    "tip": "subiect"
    }
-  ]
+  ],
+  "setari": []
  }
 }

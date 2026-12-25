@@ -2,171 +2,55 @@
 <html lang="ro">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Proiectele elevilor | Revista de Istorie</title>
+    <meta name="description" content="Lucrări realizate de elevi la concursuri, olimpiade și proiecte școlare.">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <title>Proiectele Elevilor - Revista de Istorie</title>
-    <meta name="description" content="Revista de Istorie: articole, proiecte ale elevilor și subiecte pentru Bacalaureat la istorie.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://vkulkgccczdvvjweduos.supabase.co" crossorigin>
+    <link rel="stylesheet" href="css/fonturi.css">
+    <link rel="stylesheet" href="css/site.css">
+    <script src="js/setari.js"></script>
 </head>
-<body>
+<body data-pagina="proiecte">
+    <header id="antet"></header>
 
-    <div class="top-bar">
-        <div class="container top-bar-content">
-            <div class="citat">„Cine nu cunoaște trecutul, este condamnat să-l repete.” – <span class="autor">George Santayana</span></div>
-            <div class="top-bar-right">
-                <form class="search-box" action="rezultate-cautare.html" method="get" role="search">
-                    <input type="search" name="q" placeholder="Caută în site..." aria-label="Caută în site">
-                    <button type="submit" aria-label="Caută"><i class="fa-solid fa-magnifying-glass"></i></button>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <header class="main-header">
-        <div class="container header-content">
-            <a class="logo" href="index.html" aria-label="Revista de Istorie - prima pagină">
-                <i class="fa-solid fa-landmark logo-icon"></i>
-                <span class="logo-text"><span class="logo-sus">REVISTA</span><span class="logo-jos">DE ISTORIE</span></span>
-            </a>
-            <button type="button" class="nav-toggle" aria-label="Deschide meniul" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
-            <nav class="main-nav">
-                <ul>
-                    <li><a href="index.html">ACASĂ</a></li>
-                    <li><a href="articole.html">ARTICOLE</a></li>
-                    <li><a href="proiecte.html" class="active" aria-current="page">PROIECTELE ELEVILOR</a></li>
-                    <li><a href="bac.html">SUBIECTE BAC</a></li>
-                    <li><a href="despre.html">DESPRE REVISTĂ</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-
-    <section class="page-banner" style="background-image: linear-gradient(rgba(28, 22, 17, 0.8), rgba(28, 22, 17, 0.8)), url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=1400');">
+    <section class="page-banner b-proiecte">
         <div class="container">
-            <h2>PROIECTELE ELEVILOR</h2>
-            <p style="color: #D5CFC6; font-style: italic; font-size: 0.9rem; margin-top: 5px;">Lucrări realizate de elevi la concursuri, olimpiade și proiecte școlare.</p>
-            <div class="banner-divider">♦</div>
+            <h1>Proiectele elevilor</h1>
+            <p id="text-proiecte">Lucrări realizate de elevi la concursuri, olimpiade și proiecte școlare.</p>
+            <div class="banner-divider" aria-hidden="true">♦</div>
         </div>
     </section>
 
-    <div class="container proiecte-page-wrapper">
-        
-       <div class="advanced-filter-bar">
-    <div class="dropdown-filter">
-        <i class="fa-solid fa-trophy icon-filter"></i>
-        <select id="filtru-concurs" aria-label="Concurs">
-            <option value="">TOATE CONCURSURILE</option>
-        </select>
-    </div>
-
-    <div class="dropdown-filter">
-        <i class="fa-solid fa-graduation-cap icon-filter"></i>
-        <select id="filtru-clasa" aria-label="Clasă">
-            <option value="">TOATE CLASELE</option>
-        </select>
-    </div>
-
-    <div class="dropdown-filter">
-        <i class="fa-solid fa-medal icon-filter"></i> <select id="filtru-premiu" aria-label="Premiu">
-            <option value="">TOATE PREMIILE</option>
-        </select>
-    </div>
-
-    <div class="project-search">
-        <input type="text" id="cautare-text" aria-label="Caută proiect" placeholder="Caută proiect după titlu sau elevi...">
-        <i class="fa-solid fa-magnifying-glass"></i>
-    </div>
-</div>
-
+    <main id="continut" class="container pagina">
+        <form class="advanced-filter-bar" id="filtre">
+            <label class="dropdown-filter"><i data-ic="trophy"></i><select id="concurs" aria-label="Concurs"></select></label>
+            <label class="dropdown-filter"><i data-ic="graduation-cap"></i><select id="clasa" aria-label="Clasa"></select></label>
+            <label class="dropdown-filter"><i data-ic="medal"></i><select id="premiu" aria-label="Premiu"></select></label>
+            <label class="camp-cautare"><input type="search" id="cauta" placeholder="Caută proiect după titlu sau elevi..." aria-label="Caută proiect"><i data-ic="magnifying-glass"></i></label>
+        </form>
         <div class="main-content-layout">
-            
-            <div class="left-articles-column">
-                <div class="projects-catalog-grid" id="proiecte-target-grid">
-                    <p class="se-incarca">Se încarcă proiectele...</p>
-                </div>
-                <div class="pagination" id="paginatie-container"></div>
+            <div>
+                <div class="projects-catalog-grid" id="lista"></div>
+                <nav class="pagination" id="paginare" aria-label="Pagini"></nav>
             </div>
-
             <aside class="right-sidebar-column">
-                <div class="sidebar-widget stats-widget">
-                    <h3>STATISTICI</h3>
-                    <div class="widget-divider"></div>
-                    <div class="stats-grid">
-                        <div class="stat-box">
-                            <i class="fa-solid fa-file-lines text-red"></i>
-                            <div class="stat-info"><h5 id="stat-total-proiecte">0</h5><p>Proiecte</p></div>
-                        </div>
-                        <div class="stat-box">
-                            <i class="fa-solid fa-users text-gold"></i>
-                            <div class="stat-info"><h5 id="stat-total-elevi">0</h5><p>Elevi implicați</p></div>
-                        </div>
-                        <div class="stat-box">
-                            <i class="fa-solid fa-trophy text-brown"></i>
-                            <div class="stat-info"><h5 id="stat-total-concursuri">0</h5><p>Concursuri</p></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="sidebar-widget">
-                    <h3>PROIECTE DEOSEBITE</h3>
-                    <div class="widget-divider"></div>
-                    <div class="pop-articles-list" id="proiecte-deosebite-target">
-                        <p class="se-incarca">Se încarcă proiectele deosebite...</p>
-                    </div>
-                </div>
+                <section class="sidebar-widget"><h2>Statistici</h2><div class="stats-grid" id="cifre"></div></section>
+                <section class="sidebar-widget"><h2>Proiecte deosebite</h2><div class="pop-articles-list" id="deosebite"></div></section>
             </aside>
         </div>
-
         <div class="project-info-footer-bar">
-            <div class="info-footer-item">
-                <i class="fa-solid fa-file-shield text-gold"></i>
-                <div><h5>Formate acceptate</h5><p>PDF, PPTX, DOCX și ZIP</p></div>
-            </div>
-            <div class="info-footer-item">
-                <i class="fa-solid fa-circle-down text-gold"></i>
-                <div><h5>Descărcare securizată</h5><p>Toate fișierele sunt scanate</p></div>
-            </div>
-            <div class="info-footer-item">
-                <i class="fa-solid fa-user-check text-gold"></i>
-                <div><h5>Recunoașterea elevilor</h5><p>Fiecare proiect este evidențiat</p></div>
-            </div>
+            <div class="info-footer-item"><i data-ic="file-shield"></i><p><strong>Formate acceptate</strong>PDF, PPTX, DOCX și ZIP</p></div>
+            <div class="info-footer-item"><i data-ic="circle-down"></i><p><strong>Descărcare directă</strong>Lucrările se deschid fără cont</p></div>
+            <div class="info-footer-item"><i data-ic="user-check"></i><p><strong>Recunoașterea elevilor</strong>Fiecare proiect este evidențiat</p></div>
         </div>
-    </div>
+    </main>
 
-    <footer class="main-footer">
-        <div class="container footer-content">
-            <div class="footer-citat">
-                <p class="citat-text">„Istoria este învățătoarea vieții.”</p>
-                <p class="citat-autor">— Cicero</p>
-            </div>
-            <div class="footer-newsletter">
-                <h4>ABONEAZĂ-TE LA NOUTĂȚI (INDISPONIBIL)</h4>
-                <form class="newsletter-form">
-                    <input type="email" placeholder="Indisponibil temporar..." aria-label="Email" disabled>
-                    <button type="submit" disabled>ABONEAZĂ-TE</button>
-                </form>
-            </div>
-            <div class="footer-right">
-                <h4>LINKURI UTILE</h4>
-                <ul class="footer-links">
-                    <li><a href="index.html">Acasă</a></li>
-                    <li><a href="articole.html">Articole</a></li>
-                    <li><a href="proiecte.html">Proiecte Elevi</a></li>
-                    <li><a href="bac.html">Subiecte BAC</a></li>
-                    <li><a href="despre.html">Despre revistă</a></li>
-                </ul>
-                <p class="copyright">&copy; 2026 Revista de Istorie. Toate drepturile rezervate.</p>
-            </div>
-        </div>
-    </footer>
-
-    <script src="js/vendor/supabase.js"></script>
+    <footer id="subsol" class="main-footer"></footer>
     <script src="js/config.js"></script>
-    <script src="js/common.js"></script>
+    <script src="js/icoane-public.js"></script>
+    <script src="js/text.js"></script>
+    <script src="js/site.js"></script>
     <script src="js/proiecte.js"></script>
 </body>
 </html>
