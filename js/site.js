@@ -19,7 +19,7 @@
     /* Regula limbii române: 1 articol, 19 articole, 20 de articole. */
     const plural = (n, unu, multe) => n === 1 ? `1 ${unu}` : `${numar(n)} ${n % 100 >= 20 || (n && n % 100 === 0) ? 'de ' : ''}${multe}`;
     function extras(text, n) {
-        const t = String(text ?? '').replace(/[#*>\s]+/g, ' ').trim();
+        const t = String(text ?? '').replace(/!\[[^\]]*(\]\([^)]*\)?|$)/g, ' ').replace(/[#*>\s]+/g, ' ').trim();
         return t.length > n ? t.slice(0, n).replace(/\s+\S*$/, '') + '…' : t;
     }
     const ROMANE = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII'];
@@ -52,8 +52,8 @@
         return r;
     }
     const COLOANE = {
-        articole: 'id,titlu,rezumat,imagine,autor,categorie,recomandat,vizualizari,publicat_la,created_at',
-        articole_complet: 'id,titlu,rezumat,descriere,continut,imagine,autor,categorie,recomandat,vizualizari,publicat_la,created_at'
+        articole: 'id,titlu,rezumat,imagine,focalizare,autor,categorie,recomandat,vizualizari,publicat_la,created_at',
+        articole_complet: '*'
     };
     const pregateste = r => ({ ...r, publicat_la: r.publicat_la || r.created_at, rezumat: r.rezumat || extras(r.descriere || r.continut, 260) });
     async function incarca(tabel, { complet = false } = {}) {
@@ -88,18 +88,21 @@
     // ---------- Elemente repetate ----------
     /* Conținutul fără poză, sau cu o poză care nu se mai încarcă, primește imaginea de rezervă a revistei. */
     const REZERVA = { articol: 'assets/rezerva-articol.webp', proiect: 'assets/rezerva-proiect.webp' };
-    const img = (url, tip, alt = '', { clasa = '', prioritar = false } = {}) =>
-        `<img src="${esc(urlSigur(url, REZERVA[tip]))}" data-rezerva="${tip}" alt="${esc(alt)}"${clasa ? ` class="${clasa}"` : ''} decoding="async" ${prioritar ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
+    /* Imaginile „-v.webp” au și o variantă mică, „-v-720.webp”, folosită pe carduri și pe telefon. */
+    const variante = (u, marimi) => /-v\.webp$/.test(u) ? ` srcset="${esc(u.replace(/\.webp$/, '-720.webp'))} 720w, ${esc(u)} 1280w" sizes="${marimi}"` : '';
+    const focalizare = v => /^\d{1,3}% \d{1,3}%$/.test(v || '') ? ` style="object-position:${v}"` : '';
+    const img = (url, tip, alt = '', { clasa = '', prioritar = false, marimi = '(max-width: 700px) 92vw, 440px', focus = '' } = {}) =>
+        `<img src="${esc(urlSigur(url, REZERVA[tip]))}"${variante(urlSigur(url), marimi)}${focalizare(focus)} data-rezerva="${tip}" alt="${esc(alt)}"${clasa ? ` class="${clasa}"` : ''} decoding="async" ${prioritar ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
     document.addEventListener('error', e => {
         const tip = e.target instanceof HTMLImageElement && e.target.dataset.rezerva;
-        if (tip) { delete e.target.dataset.rezerva; e.target.src = REZERVA[tip]; }
+        if (tip) { delete e.target.dataset.rezerva; e.target.removeAttribute('srcset'); e.target.src = REZERVA[tip]; }
     }, true);
     const meta = a => `${a.autor ? `<span>${ic('user')} ${esc(a.autor)}</span>` : ''}<span>${ic('calendar-days')} <time datetime="${esc(a.publicat_la)}">${dataRo(a.publicat_la)}</time></span>`;
-    const cardArticol = a => `<article class="grid-art-card"><div class="grid-art-img"><a href="${linkArticol(a)}" tabindex="-1" aria-hidden="true">${img(a.imagine, 'articol')}</a>
+    const cardArticol = a => `<article class="grid-art-card"><div class="grid-art-img"><a href="${linkArticol(a)}" tabindex="-1" aria-hidden="true">${img(a.imagine, 'articol', '', { focus: a.focalizare })}</a>
         <div class="art-badges">${a.recomandat ? '<span class="art-badge-tag rec">Recomandat</span>' : ''}${a.categorie ? `<span class="art-badge-tag">${esc(a.categorie)}</span>` : ''}</div></div>
         <div class="grid-art-info"><h3><a href="${linkArticol(a)}">${esc(a.titlu)}</a></h3><div class="article-meta">${meta(a)}</div>
         <p>${esc(extras(a.rezumat, 100))}</p><a class="read-more-link" href="${linkArticol(a)}" aria-label="Citește articolul ${esc(a.titlu)}">Citește articolul ${ic('arrow-right')}</a></div></article>`;
-    const listaPopulare = lista => lista.map((a, i) => `<a class="pop-art-item" href="${linkArticol(a)}"><span class="pop-number">${i + 1}</span>${img(a.imagine, 'articol')}
+    const listaPopulare = lista => lista.map((a, i) => `<a class="pop-art-item" href="${linkArticol(a)}"><span class="pop-number">${i + 1}</span>${img(a.imagine, 'articol', '', { marimi: '80px', focus: a.focalizare })}
         <span><strong>${esc(a.titlu)}</strong><span>${ic('eye')} ${plural(+a.vizualizari, 'vizualizare', 'vizualizări')}</span></span></a>`).join('');
     const citat = () => setari.footer.citat ? `${esc(setari.footer.citat)}${setari.footer.autor ? `<cite>— ${esc(setari.footer.autor)}</cite>` : ''}` : '';
     function paginare(zona, total, pagina, la) {
@@ -172,11 +175,14 @@
     const titluPagina = t => { document.title = t ? `${t} | ${setari.titlu}` : setari.titlu; };
 
     /* Setările salvate se citesc la fiecare vizită; până sosesc, se folosesc cele ținute minte. */
+    const randuriSetari = S.previzualizare ? Promise.resolve([]) : cere('setari?select=cheie,valoare&cheie=in.(site,publicitate)').then(r => r.json());
+    /* Fără baza de date nu afișăm reclame. */
+    const publicitateSetari = randuriSetari.then(l => l.find(x => x.cheie === 'publicitate')?.valoare).catch(() => null);
     const setariGata = (async () => {
         if (S.previzualizare) return setari;
         let v = null;
-        try { v = (await (await cere('setari?select=valoare&cheie=eq.site')).json())[0]?.valoare ?? {}; }
-        catch { try { v = (await copieRezerva()).tabele.setari?.[0]?.valoare; } catch { /* rămân cele curente */ } }
+        try { v = (await randuriSetari).find(x => x.cheie === 'site')?.valoare ?? {}; }
+        catch { try { v = (await copieRezerva()).tabele.setari?.find(x => x.cheie === 'site')?.valoare; } catch { /* rămân cele curente */ } }
         if (v) {
             const noi = S.completeaza(v);
             S.tineMinte(v);
@@ -225,5 +231,5 @@
     if (!['articol', 'proiect', 'vizualizare-subiect'].includes(paginaCurenta)) numaraVizita();
 
     window.Revista = { cfg, esc, ic, urlSigur, normalizeaza, dataRo, numar, plural, extras, clasaText, TIP_BAC, numeSubiect, param, linkArticol, linkProiect, linkSubiect, linkCategorie,
-        incarca, setariGata, eroare, gol, schelet, img, meta, cardArticol, listaPopulare, paginare, titluPagina, numaraVizita };
+        cere, publicitateSetari, incarca, setariGata, eroare, gol, schelet, img, meta, cardArticol, listaPopulare, paginare, titluPagina, numaraVizita };
 })();

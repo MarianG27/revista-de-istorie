@@ -1,6 +1,7 @@
 /* Transformă textul articolelor în HTML. Textul este întâi neutralizat, apoi formatat, deci
    nimic scris în panou nu poate introduce cod în pagină.
-   Semne: ## subtitlu, ### subtitlu mic, **gros**, *cursiv*, - listă, 1. listă, > citat, [text](link), ![descriere](imagine) */
+   Semne: ## subtitlu, ### subtitlu mic, **gros**, *cursiv*, - listă, 1. listă, > citat, [text](link), ![descriere](imagine)
+   Imaginea poate fi o adresă https sau un fișier din site: assets/... */
 (function () {
     'use strict';
     const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -29,9 +30,9 @@
                 const id = `sectiunea-${cuprins.length + 1}`, h = m[1].length === 2 ? 2 : 3;
                 cuprins.push({ id, h, text: m[2].replace(/\*/g, '') });
                 html.push(`<h${h} id="${id}">${inLinie(m[2])}</h${h}>`);
-            } else if ((m = l.match(/^!\[([^\]]*)\]\((https?:\/\/[^\s)]+)\)$/))) {
+            } else if ((m = l.match(/^!\[([^\]]*)\]\((https?:\/\/[^\s)]+|assets\/[\w\/.-]+)\)$/))) {
                 inchide();
-                html.push(`<figure><img src="${esc(m[2])}" alt="${esc(m[1])}" loading="lazy">${m[1] ? `<figcaption>${esc(m[1])}</figcaption>` : ''}</figure>`);
+                html.push(`<figure><img src="${esc(m[2])}"${/-v\.webp$/.test(m[2]) ? ` srcset="${esc(m[2].replace(/\.webp$/, '-720.webp'))} 720w, ${esc(m[2])} 1280w" sizes="(max-width: 999px) 92vw, 830px"` : ''} alt="${esc(m[1])}" loading="lazy" decoding="async">${m[1] ? `<figcaption>${esc(m[1])}</figcaption>` : ''}</figure>`);
             } else if ((m = l.match(/^[-•]\s+(.+)/)) || (m = l.match(/^\d+[.)]\s+(.+)/))) {
                 const tip = /^\d/.test(l) ? 'ol' : 'ul';
                 if (lista?.tip !== tip) { inchide(); lista = { tip, r: [] }; }

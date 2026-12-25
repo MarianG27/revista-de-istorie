@@ -4,41 +4,55 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Articole | Revista de Istorie</title>
-    <meta name="description" content="Articole de istorie, pe categorii.">
+    <meta name="description" content="Articole de istorie pe epoci: Istoria Românilor, Istoria Universală, Antichitate, Evul Mediu și Epoca Modernă.">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://vkulkgccczdvvjweduos.supabase.co" crossorigin>
     <link rel="stylesheet" href="css/fonturi.css">
     <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/articole.css">
     <script src="js/setari.js"></script>
 </head>
 <body data-pagina="articole">
     <header id="antet"></header>
 
-    <section class="page-banner b-articole">
-        <div class="container">
-            <h1>Articole de istorie</h1>
-            <div class="banner-divider" aria-hidden="true">♦</div>
-        </div>
-    </section>
+    <main id="continut" class="container revista">
+        <header class="vitrina-cap">
+            <h1>Explorează istoria</h1>
+            <p id="descriere"></p>
+        </header>
+        <article class="coperta" id="coperta" aria-label="Articolul principal"><div class="schelet"></div></article>
 
-    <main id="continut" class="container pagina">
-        <div class="filter-search-bar">
-            <label class="camp-cautare"><i data-ic="magnifying-glass"></i><input type="search" id="cauta" placeholder="Caută un articol..." aria-label="Caută un articol"></label>
-            <div class="filter-tags" id="filtre-categorii" role="group" aria-label="Categorii"></div>
-        </div>
-        <div class="main-content-layout">
-            <div>
-                <div class="featured-article-horizontal" id="recomandat" hidden></div>
-                <h2 class="section-sub-title" id="titlu-lista">Toate articolele</h2>
-                <div class="inner-articles-grid" id="lista"></div>
-                <nav class="pagination" id="paginare" aria-label="Pagini"></nav>
+        <div data-reclama="sus" hidden></div>
+
+        <section class="epoci" id="zona-epoci" aria-labelledby="titlu-epoci">
+            <div class="cap-sectiune"><h2 id="titlu-epoci">Alege o epocă</h2><button type="button" class="legatura" id="toate" hidden>Toate articolele</button></div>
+            <div class="epoci-lista" id="epoci"></div>
+        </section>
+
+        <section id="zona-lista" aria-labelledby="titlu-lista">
+            <div class="unelte-lista">
+                <div><h2 id="titlu-lista">Cele mai recente</h2><p id="numar" role="status"></p></div>
+                <label class="camp-cautare"><i data-ic="magnifying-glass"></i><input type="search" id="cauta" placeholder="Caută un articol" aria-label="Caută un articol"></label>
+                <label class="camp-sortare">Ordonează <select id="sortare"><option value="recente">Cele mai recente</option><option value="citite">Cele mai citite</option></select></label>
             </div>
-            <aside class="right-sidebar-column">
-                <section class="sidebar-widget"><h2>Articole populare</h2><div class="pop-articles-list" id="populare"></div></section>
-                <section class="sidebar-widget"><h2>Categorii</h2><ul class="categories-list" id="categorii"></ul></section>
-                <blockquote class="sidebar-quote-box" id="citat-lateral"></blockquote>
-            </aside>
-        </div>
+            <div class="revista-coloane">
+                <div>
+                    <div class="grila-articole" id="lista"></div>
+                    <div data-reclama="grup" id="loc-grup" hidden></div>
+                    <div class="grila-articole" id="lista-2"></div>
+                    <div class="mai-multe" id="zona-mai-multe" hidden><button type="button" class="btn" id="mai-multe">Încarcă mai multe articole</button></div>
+                </div>
+                <aside class="revista-lateral" aria-label="În lateral">
+                    <section id="zona-citite" hidden><h2>Cele mai citite</h2><ol class="clasament" id="populare"></ol></section>
+                    <blockquote id="citat-lateral" hidden></blockquote>
+                    <div data-reclama="lateral" hidden></div>
+                </aside>
+            </div>
+        </section>
+
+        <div data-reclama="final" hidden></div>
+
+        <details class="surse-imagini"><summary>Sursele imaginilor</summary><ul id="surse"></ul></details>
     </main>
 
     <footer id="subsol" class="main-footer"></footer>
@@ -46,6 +60,7 @@
     <script src="js/icoane-public.js"></script>
     <script src="js/text.js"></script>
     <script src="js/site.js"></script>
+    <script src="js/publicitate.js"></script>
     <script src="js/articole.js"></script>
 </body>
 </html>

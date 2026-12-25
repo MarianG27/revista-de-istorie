@@ -40,7 +40,7 @@
         if (!el) return;
         el.setAttribute('aria-label', vizibile.find(x => x.id === 'principal').titlu);
         el.innerHTML = `<div class="slider-track">${lista.map((x, i) => `<div class="slider-item">
-            ${R.img(i ? x.imagine : a.imagine || x.imagine, 'articol', '', { clasa: 'slider-fundal', prioritar: !i })}
+            ${R.img(i ? x.imagine : a.imagine || x.imagine, 'articol', '', { clasa: 'slider-fundal', prioritar: !i, marimi: '(max-width: 992px) 92vw, 900px', focus: !i && a.imagine ? '' : x.focalizare })}
             <div class="slider-content"><div class="insigne">${populare.includes(x.id) ? `<span class="insigna pal">${ic('fire')} Articol popular</span>` : ''}${x.recomandat || !i ? `<span class="insigna">${ic('star')} Recomandat</span>` : ''}</div>
             <h2 class="slider-title">${esc(x.titlu)}</h2><p class="slider-excerpt">${esc(R.extras(x.rezumat, 140))}</p>
             <a class="btn-citeste" href="${R.linkArticol(x)}">Citește articolul</a></div></div>`).join('')}</div>
@@ -78,7 +78,7 @@
         /* Întâi articolele care nu sunt în carusel, apoi restul, până la 4. */
         const jos = [...new Set([...art.filter(x => !inCarusel.includes(x)), ...art])].slice(0, 4);
         pune('recente', `${cap('recente', 'compass-drafting', 'articole.html')}<div class="articles-grid">${jos.map(x => `<a class="article-card" href="${R.linkArticol(x)}">
-            <span class="article-img-wrapper">${R.img(x.imagine, 'articol')}${x.categorie ? `<span class="epoch-badge">${esc(x.categorie)}</span>` : ''}</span>
+            <span class="article-img-wrapper">${R.img(x.imagine, 'articol', '', { marimi: '(max-width: 576px) 92vw, 300px', focus: x.focalizare })}${x.categorie ? `<span class="epoch-badge">${esc(x.categorie)}</span>` : ''}</span>
             <span class="article-card-content"><h3>${esc(x.titlu)}</h3><span class="article-date">${ic('calendar')} ${R.dataRo(x.publicat_la)}</span></span></a>`).join('')}</div>`);
         const nume = new Map();
         [...cat.map(c => c.nume), ...art.map(x => x.categorie)].filter(Boolean).forEach(n => { const k = R.normalizeaza(n); if (!nume.has(k)) nume.set(k, n); });

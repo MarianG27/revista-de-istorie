@@ -61,7 +61,7 @@
     // ---------- Panou ----------
     const publicate = t => A.date[t].filter(r => r.status === 'publicat' && new Date(r.publicat_la) <= new Date()).length;
     const ciorne = () => ['articole', 'proiecte', 'subiecte_bac'].reduce((s, t) => s + A.date[t].filter(r => r.status === 'ciorna').length, 0);
-    const TABELE = { articole: 'articolul', proiecte: 'proiectul', subiecte_bac: 'resursa', categorii: 'categoria', setari: 'aspectul site-ului' };
+    const TABELE = { articole: 'articolul', proiecte: 'proiectul', subiecte_bac: 'resursa', categorii: 'categoria', setari: 'setările site-ului', reclame: 'reclama' };
     const WIDGETURI = {
         vizitatori_azi: ['Vizitatori astăzi', 'mic', s => cifra('Vizitatori astăzi', s.azi.vizitatori, schimbare(s.azi.vizitatori, s.ieri.vizitatori, s.inceput, 2, 'ieri la aceeași oră'))],
         vizualizari_azi: ['Vizualizări astăzi', 'mic', s => cifra('Vizualizări astăzi', s.azi.vizualizari, schimbare(s.azi.vizualizari, s.ieri.vizualizari, s.inceput, 2, 'ieri la aceeași oră'))],

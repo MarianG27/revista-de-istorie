@@ -171,3 +171,15 @@ input[type=checkbox] { width: 1.15rem; height: 1.15rem; accent-color: var(--a-ac
 .previzualizare, .lateral-form > *, .editare > * { min-width: 0; }
 .lateral-form, .camp, .butoane { grid-template-columns: minmax(0, 1fr); }
 .cadru-img { grid-template: minmax(0, 1fr) / minmax(0, 1fr); justify-items: center; }
+
+/* Publicitate */
+.pub-general { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; } .pub-general h2 { margin: 0 0 .2rem; }
+.pozitii td, .proprii td { vertical-align: top; } .pozitii td small { display: block; margin-top: .25rem; } .pozitii td:first-child, .pozitii td:nth-child(2) { min-width: 11rem; } .pozitii select { min-width: 9.5rem; } .pozitii .bifa { min-height: 2rem; white-space: nowrap; }
+.pozitii .linie { display: block; } .proprii td { vertical-align: middle; } .proprii .act { min-width: 12.5rem; }
+.rezultate { display: grid; gap: .8rem; }
+.incarca-img.banner .cadru-img { aspect-ratio: 4 / 1; min-height: 8rem; } .incarca-img.banner img { object-fit: contain; }
+.cadru-img.cu-focus img { object-position: var(--foc, 50% 50%); cursor: crosshair; }
+@media (max-width: 40rem) { .pozitii, .proprii, :is(.pozitii, .proprii) :is(tbody, tr, td) { display: block; } :is(.pozitii, .proprii) thead { display: none; } :is(.pozitii, .proprii) tr { border-top: 1px solid var(--a-linie); padding: .9rem 0; } :is(.pozitii, .proprii) td { border: 0; padding: .3rem 0; min-width: 0 !important; } .proprii .act { text-align: left; } }
+
+.pasi { list-style: decimal; padding-left: 1.4rem; margin-top: .8rem; display: grid; gap: .55rem; max-width: 46rem; } .pasi .gata { color: var(--a-moale); } .pasi b { color: #1E6B3A; }
+.blocuri { margin-block: .5rem 1rem; } .blocuri summary { cursor: pointer; min-height: 2.75rem; padding-top: .6rem; font-weight: 600; }

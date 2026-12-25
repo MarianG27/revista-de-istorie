@@ -369,3 +369,20 @@ option { background: var(--card); color: var(--text-card); }
 .ascuns { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .acasa-rand.invers { grid-template-columns: 1fr 2.2fr; }
 @media (max-width: 992px) { .acasa-rand.invers { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Publicitate: chenar și etichetă proprii, ca să nu fie confundată cu articolele ---------- */
+.reclama { clear: both; margin: 3.5rem auto; padding: .6rem 1rem 1rem; max-width: 60rem; border: 1px solid color-mix(in srgb, var(--text) 28%, transparent); background: color-mix(in srgb, var(--text) 5%, var(--fundal)); font-family: Arial, sans-serif; }
+.reclama[hidden], .reclama.fara-loc, [data-reclama].fara-loc { display: none !important; }
+.reclama-eticheta { font-size: .78rem; font-weight: 700; color: var(--text-moale); margin-bottom: .6rem; }
+.reclama-proprie { display: flex; align-items: center; gap: 1.25rem; color: var(--text); }
+.reclama-proprie img { width: auto; height: auto; max-width: 62%; max-height: 220px; object-fit: contain; flex: none; }
+.reclama-text { display: grid; gap: .3rem; min-width: 0; font-size: .92rem; line-height: 1.45; overflow-wrap: anywhere; }
+.reclama-text strong { font-size: 1.05rem; } .reclama-text small { color: var(--text-moale); font-size: .82rem; }
+.reclama-proprie:hover strong { text-decoration: underline; }
+.reclama-lateral { margin: 0; position: sticky; top: 1.5rem; } .reclama-lateral .reclama-proprie { display: grid; gap: .8rem; } .reclama-lateral img { max-width: 100%; max-height: 420px; }
+.reclama-spatiu { min-height: 90px; display: grid; place-items: center; text-align: center; border: 1px dashed currentColor; color: var(--text-moale); font-size: .9rem; padding: 1rem; } .reclama-lateral .reclama-spatiu { min-height: 250px; }
+.reclama:has(ins[data-ad-status="unfilled"]) { display: none; }
+.loc-reclama { padding-block: 0; margin-block: 0; background: none; border: 0; box-shadow: none; } .loc-reclama:has([data-reclama][hidden]) { display: none; }
+.poza-articol figcaption { font-size: .82rem; color: var(--text-moale); margin: -1rem 0 1.5rem; }
+@media (max-width: 700px) { .reclama { margin-block: 2.5rem; padding: .5rem .75rem .75rem; } .reclama-proprie { display: grid; gap: .7rem; } .reclama-proprie img { max-width: 100%; max-height: 150px; } }
+@media print { .reclama { display: none; } }

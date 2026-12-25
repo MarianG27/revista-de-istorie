@@ -14,3 +14,9 @@
     });
     arata();
 })();
+
+/* Paragraful despre Google apare doar cât timp există reclame Google pe site. */
+window.Revista.publicitateSetari.then(v => {
+    const P = window.RevistaReclame, c = P.completeaza(v);
+    document.getElementById('reclame-google').hidden = !(c.activ && P.externGata(c) && Object.values(c.pozitii).some(p => p.activ && p.sursa === 'externa' && p.slot));
+});

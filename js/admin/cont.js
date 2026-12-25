@@ -29,8 +29,8 @@
             });
             $('export').addEventListener('click', e => A.cuButon(e.currentTarget, async () => {
                 await A.reincarca();
-                const a = document.createElement('a'), { articole, proiecte, subiecte_bac, categorii, site, panou, liste } = A.date;
-                a.href = URL.createObjectURL(new Blob([JSON.stringify({ salvat_la: new Date().toISOString(), articole, proiecte, subiecte_bac, categorii, setari: { site, panou, liste } }, null, 1)], { type: 'application/json' }));
+                const a = document.createElement('a'), { articole, proiecte, subiecte_bac, categorii, reclame, site, panou, liste, publicitate } = A.date;
+                a.href = URL.createObjectURL(new Blob([JSON.stringify({ salvat_la: new Date().toISOString(), articole, proiecte, subiecte_bac, categorii, reclame, setari: { site, panou, liste, publicitate } }, null, 1)], { type: 'application/json' }));
                 a.download = `revista-de-istorie-${new Date().toISOString().slice(0, 10)}.json`; a.click();
                 setTimeout(() => URL.revokeObjectURL(a.href), 5000); A.mesaj('Copia a fost descărcată.');
             }));

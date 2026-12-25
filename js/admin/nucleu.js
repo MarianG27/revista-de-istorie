@@ -5,7 +5,7 @@
     const cfg = window.REVISTA_CONFIG, esc = window.RevistaText.esc, ic = window.icoana;
     const db = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_KEY);
     const $ = id => document.getElementById(id);
-    const date = { articole: [], proiecte: [], subiecte_bac: [], categorii: [], site: {}, panou: {}, liste: {} };
+    const date = { articole: [], proiecte: [], subiecte_bac: [], categorii: [], reclame: null, publicitate: {}, site: {}, panou: {}, liste: {} };
 
     const normalizeaza = t => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
     const numar = n => Number(n || 0).toLocaleString('ro-RO');
@@ -64,11 +64,12 @@
         return r[0];
     }
     async function reincarca() {
-        const [articole, proiecte, subiecte_bac, categorii, setari] = await Promise.all([
+        const [articole, proiecte, subiecte_bac, categorii, setari, reclame] = await Promise.all([
             ...['articole', 'proiecte', 'subiecte_bac'].map(t => cere(db.from(t).select('*').order('created_at', { ascending: false }))),
-            cere(db.from('categorii').select('*').order('nume')), cere(db.from('setari').select('cheie,valoare'))]);
-        Object.assign(date, { articole, proiecte, subiecte_bac, categorii });
-        for (const k of ['site', 'panou', 'liste']) date[k] = setari.find(s => s.cheie === k)?.valoare || {};
+            cere(db.from('categorii').select('*').order('nume')), cere(db.from('setari').select('cheie,valoare')),
+            db.from('reclame').select('*').order('created_at', { ascending: false }).then(({ data, error }) => { if (error && !/42P01|PGRST205/.test(error.code)) throw error; return data; })]);
+        Object.assign(date, { articole, proiecte, subiecte_bac, categorii, reclame });
+        for (const k of ['site', 'panou', 'liste', 'publicitate']) date[k] = setari.find(s => s.cheie === k)?.valoare || {};
     }
     async function salveazaSetari(cheie, valoare) {
         await unRand(db.from('setari').upsert({ cheie, valoare, actualizat_la: new Date().toISOString() }, { onConflict: 'cheie' }));
@@ -107,11 +108,14 @@
         if (fisier.size > 50 * 1048576) throw new Error('Fișierul depășește 50 MB.');
         if (!fisier.size) throw new Error('Fișierul este gol.');
     }
-    async function incarcaFisier(fisier, dosar, { imagine = false, latime = 1600 } = {}) {
+    async function incarcaFisier(fisier, dosar, { imagine = false, latime = 1600, variante = false } = {}) {
         verifica(fisier, imagine ? IMAGINI : Object.keys(TIPURI));
+        const original = fisier;
         if (imagine) fisier = await optimizeaza(fisier, latime);
-        const e = extensie(fisier.name), cale = `${dosar}/${crypto.randomUUID()}.${e}`;
+        const e = extensie(fisier.name), mica = variante && e === 'webp' && fisier !== original, cale = `${dosar}/${crypto.randomUUID()}${mica ? '-v' : ''}.${e}`;
         const zona = db.storage.from(cfg.BUCKET);
+        /* Varianta de 720 px se încarcă prima: adresa „-v.webp” promite că există și cea mică. */
+        if (mica) await cere(zona.upload(cale.replace(/\.webp$/, '-720.webp'), new File([await inBlob(await panza(original, 720), 'image/webp', 0.78)], 'f.webp', { type: 'image/webp' }), { cacheControl: '31536000' }));
         await cere(zona.upload(cale, new File([fisier], `f.${e}`, { type: TIPURI[e] }), { cacheControl: '31536000' }));
         return zona.getPublicUrl(cale).data.publicUrl;
     }
@@ -119,8 +123,8 @@
     async function curataFisier(url) {
         const baza = `${cfg.SUPABASE_URL}/storage/v1/object/public/${cfg.BUCKET}/`;
         if (!url?.startsWith(baza)) return;
-        if (JSON.stringify([date.articole, date.proiecte, date.subiecte_bac, date.site]).includes(url)) return;
-        const { error } = await db.storage.from(cfg.BUCKET).remove([decodeURIComponent(url.slice(baza.length))]);
+        if (JSON.stringify([date.articole, date.proiecte, date.subiecte_bac, date.site, date.reclame]).includes(url)) return;
+        const { error } = await db.storage.from(cfg.BUCKET).remove([decodeURIComponent(url.slice(baza.length))].flatMap(c => /-v\.webp$/.test(c) ? [c, c.replace(/\.webp$/, '-720.webp')] : [c]));
         if (error) console.warn('[Admin] Fișierul vechi nu a fost șters:', error.message);
     }
 
@@ -156,7 +160,7 @@
     const sectiuni = {};
     const A = { db, date, cfg, $, esc, ic, normalizeaza, numar, plural, dataOra, dataScurta, urlSigur, mesaj, confirma, intreaba, explica, cuButon, cere, unRand, reincarca,
         salveazaSetari, incarcaFisier, curataFisier, verifica, panza, inBlob, extensie, IMAGINI, DOCUMENTE, TIPURI, ordonabil, sectiuni, nesalvat: false, utilizator: null };
-    const NAV = [['', ['panou', 'statistici']], ['Conținut', ['articole', 'proiecte', 'resurse', 'liste']], ['Site', ['personalizare', 'setari']]];
+    const NAV = [['', ['panou', 'statistici']], ['Conținut', ['articole', 'proiecte', 'resurse', 'liste']], ['Site', ['personalizare', 'publicitate', 'setari']]];
     let rutaCurenta = '', ignora = false;
     const ruta = () => location.hash.replace(/^#\/?/, '') || 'panou';
 

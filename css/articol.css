@@ -1,0 +1,79 @@
+/* Pagina de citire a unui articol. Culorile vin din Admin > Personalizare, ca în restul site-ului. */
+.articol-pagina { --font-editorial: "Newsreader", Georgia, serif; }
+.articol-pagina h2 { font: 400 clamp(1.4rem, 2.4vw, 2rem)/1.15 var(--font-titlu); }
+.ascuns-vizual { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Deschiderea: titlul pe fond închis, fotografia până la marginea ecranului */
+.deschidere { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); background: var(--inchis); color: var(--pe-inchis); }
+.deschidere.fara-poza { grid-template-columns: minmax(0, 1fr); }
+.deschidere-text { display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; padding: clamp(1.5rem, 3vw, 3rem) clamp(1.5rem, 3.5vw, 4rem) clamp(2rem, 4vw, 3.5rem) max(5vw, calc((100vw - 1400px) / 2)); }
+.deschidere .link-inapoi { color: var(--pe-inchis-moale); margin: 0; align-self: start; min-height: 2.75rem; display: inline-flex; align-items: center; gap: .5rem; }
+.deschidere .link-inapoi:hover { color: var(--pe-inchis); }
+.deschidere-categorie { display: inline-block; color: var(--accent-pe-inchis); font-weight: 600; padding: .5rem 0; }
+.deschidere-categorie:hover { text-decoration: underline; text-underline-offset: .25em; }
+.deschidere h1 { font: 500 clamp(2.2rem, 4.1vw, 4.25rem)/1.06 var(--font-editorial); letter-spacing: -.02em; text-wrap: balance; }
+.deschidere-descriere { font: 400 1.25rem/1.5 var(--font-editorial); color: var(--pe-inchis-moale); margin-top: 1.25rem; max-width: 36rem; }
+.deschidere-date { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; font-size: .92rem; color: var(--pe-inchis-moale); }
+.deschidere figure { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-width: 0; height: clamp(30rem, 80vh, 46rem); }
+.deschidere figure img { width: 100%; height: 100%; min-height: 0; object-fit: cover; display: block; position: relative; }
+.deschidere figcaption { font-size: .8rem; color: var(--pe-inchis-moale); padding: .6rem 5vw .7rem 1rem; }
+
+/* Text și coloană laterală */
+.articol-coloane { display: grid; grid-template-columns: minmax(0, 1fr) 18.75rem; gap: clamp(2.5rem, 5vw, 5.5rem); padding-top: clamp(2.5rem, 5vw, 4.5rem); }
+.articol-pagina .reclama-sus { margin: 2.5rem auto 0; }
+.articol-corp { min-width: 0; }
+.articol-pagina .single-article-content { font: 400 1.3rem/1.7 var(--font-editorial); text-align: left; hyphens: manual; }
+.single-article-content > :is(p, ul, ol, h2, h3) { max-width: 42rem; margin-inline: auto; }
+.single-article-content > p:first-child { font-size: 1.5rem; line-height: 1.55; }
+.articol-pagina .single-article-content > p:first-child::first-letter { font: 500 4.9rem/.78 var(--font-editorial); margin: .1em .1em 0 0; }
+.articol-pagina .proza h2, .articol-pagina .proza h3 { font: 500 1.9rem/1.2 var(--font-editorial); letter-spacing: -.01em; margin-top: 1.8em; }
+.articol-pagina .proza h3 { font-size: 1.5rem; }
+.articol-pagina .proza figure { margin-block: 2.75rem; }
+.articol-pagina .proza figure img { width: 100%; height: auto; max-height: 44rem; object-fit: cover; display: block; }
+.articol-pagina .proza figcaption { font: 400 .85rem/1.5 var(--font-text); color: var(--text-moale); padding-top: .6rem; }
+.articol-pagina .proza blockquote { max-width: 46rem; margin: 2.75rem auto; font: italic 400 clamp(1.6rem, 2.6vw, 2.1rem)/1.35 var(--font-editorial); text-align: left; color: var(--accent-text); }
+.distribuie { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; max-width: 42rem; margin: 3rem auto 0; padding-top: 1.25rem; border-top: 1px solid var(--linie); font-size: .92rem; }
+.distribuie strong { margin-right: .5rem; font-weight: 600; }
+.distribuie a, .distribuie button { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--accent-text); background: none; color: var(--accent-text); font-weight: 600; transition: background .2s, color .2s; }
+.distribuie a:hover, .distribuie button:hover { background: var(--inchis); border-color: var(--inchis); color: var(--pe-inchis); }
+
+.articol-lateral { display: flex; flex-direction: column; gap: 2.5rem; }
+.articol-lateral h2 { font-size: 1.2rem; padding-bottom: .75rem; border-bottom: 1px solid var(--text); }
+.articol-lateral .reclama-lateral { width: 100%; }
+.citite li, .cuprins-lista li { border-bottom: 1px solid var(--linie); }
+.citite a { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; align-items: center; padding: .9rem 0; font: 500 1.08rem/1.28 var(--font-editorial); }
+.citite img { width: 5.5rem; height: 4.4rem; object-fit: cover; display: block; }
+.citite a:hover span, .cuprins-lista a:hover, .asemanatoare h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+.cuprins-lista a { display: block; padding: .65rem 0; } .cuprins-lista .n3 { padding-left: 1rem; }
+
+/* Continuarea lecturii */
+.continua, .articol-pagina .asemanatoare { margin-block: clamp(3.5rem, 7vw, 6rem) 0; }
+.articol-pagina > :last-child { margin-bottom: 5rem; }
+.continua h2, .articol-pagina .asemanatoare h2 { padding-top: 1.25rem; border-top: 3px solid var(--text); margin-bottom: 1.5rem; }
+.continua-lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; } .continua-lista.unul { grid-template-columns: minmax(0, 1fr); }
+.continua-lista a { position: relative; display: flex; align-items: flex-end; aspect-ratio: 16 / 9; max-height: 26rem; width: 100%; overflow: hidden; background: var(--inchis); color: #fff; }
+.continua-lista img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.continua-lista a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(15 10 6 / .92), rgb(15 10 6 / .5) 45%, transparent 80%); }
+.continua-lista a:hover img { transform: scale(1.03); }
+.continua-lista span { position: relative; z-index: 1; padding: clamp(1.1rem, 2.4vw, 2rem); display: grid; gap: .35rem; max-width: 34rem; }
+.continua-lista small { font-size: .88rem; color: #E8DFD2; }
+.continua-lista strong { font: 500 clamp(1.35rem, 2.3vw, 2rem)/1.15 var(--font-editorial); text-wrap: balance; }
+.asemanatoare-lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+.asemanatoare-lista img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
+.asemanatoare-lista p { color: var(--accent-text); font-size: .88rem; font-weight: 600; margin: .9rem 0 .3rem; }
+.asemanatoare-lista h3 { font: 500 1.4rem/1.2 var(--font-editorial); text-wrap: balance; }
+
+@media (max-width: 999px) {
+    .articol-coloane { grid-template-columns: minmax(0, 1fr); }
+    .deschidere { grid-template-columns: minmax(0, 1fr); } .deschidere figure { order: -1; height: auto; } .deschidere figure img { aspect-ratio: 16 / 10; }
+    .deschidere-text { gap: 1.25rem; padding: 1rem 5vw 2rem; } .deschidere figcaption { padding-inline: 5vw; }
+}
+@media (max-width: 700px) {
+    .deschidere figure img { aspect-ratio: 5 / 4; }
+    .articol-pagina .single-article-content { font-size: 1.18rem; line-height: 1.65; } .single-article-content > p:first-child { font-size: 1.3rem; }
+    .articol-pagina .proza figure { margin: 2rem -5vw; } .articol-pagina .proza figcaption { padding-inline: 5vw; }
+    .continua-lista, .asemanatoare-lista { grid-template-columns: minmax(0, 1fr); } .continua-lista a { aspect-ratio: 4 / 3; }
+    .distribuie strong { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .continua-lista img { transition: none; } }
+@media print { .distribuie, .articol-lateral, .continua, .link-inapoi { display: none; } .deschidere { background: none; color: #000; } .articol-coloane { display: block; } }

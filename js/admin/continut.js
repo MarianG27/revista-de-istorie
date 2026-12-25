@@ -15,7 +15,9 @@
                 { c: 'continut', t: 'Text', tip: 'editor', cer: 'publica' }],
             lateral: [
                 { c: 'categorie', t: 'Categorie', tip: 'lista', lista: 'categorii', cer: 'publica' }, { c: 'autor', t: 'Autor', max: 120 },
-                { c: 'imagine', t: 'Imagine principală', tip: 'imagine', dosar: 'articole' },
+                { c: 'imagine', t: 'Imagine principală', tip: 'imagine', dosar: 'articole', variante: true },
+                { c: 'focalizare', t: 'Partea importantă a pozei', tip: 'optiuni', optiuni: [['50% 20%', 'Sus'], ['50% 80%', 'Jos'], ['20% 50%', 'Stânga'], ['80% 50%', 'Dreapta']], gol: 'Centru', ajutor: 'Rămâne vizibilă când poza este tăiată pe carduri. Poți da clic și direct pe poză.' },
+                { c: 'sursa_imagine', t: 'Sursa pozei', max: 250, ajutor: 'Autorul și licența, de exemplu: Foto: Ion Pop, CC BY-SA 4.0. Apare sub poză.' },
                 { c: 'recomandat', t: 'Articol recomandat', tip: 'bifa', ajutor: 'Apare în partea de sus a primei pagini.' }]
         },
         proiecte: {
@@ -187,8 +189,8 @@
             <button type="button" class="b-text" data-prev aria-pressed="false">${ic('eye')} Previzualizează</button></div><textarea id="${id}" rows="${f.scurt ? 7 : 20}">${esc(v)}</textarea><div class="previz proza" hidden></div></div><small class="numar-cuvinte"></small></div>`;
         if (f.tip === 'optiuni' || f.tip === 'lista') {
             const o = f.tip === 'lista' ? valori(f.lista).map(x => [x, x]) : f.optiuni, a = String(v ?? '');
-            if (a && !o.some(x => x[0] === a)) o.push([a, a]);
-            return `<div class="camp">${et}<div class="rand-form"><select id="${id}" ${ar}>${f.c === 'tip' ? '' : '<option value="">Alege</option>'}${o.map(([x, t]) => `<option value="${esc(x)}" ${x === a ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>${f.tip === 'lista' ? `<button type="button" class="b-ic" data-adauga="${f.lista}" data-la="${id}" aria-label="${LISTE[f.lista].nou}" title="${LISTE[f.lista].nou}">${ic('plus')}</button>` : ''}</div>${aj}</div>`;
+            if (a && !o.some(x => x[0] === a)) o.push([a, f.c === 'focalizare' ? 'Punct ales pe poză' : a]);
+            return `<div class="camp">${et}<div class="rand-form"><select id="${id}" ${ar}>${f.c === 'tip' ? '' : `<option value="">${f.gol || 'Alege'}</option>`}${o.map(([x, t]) => `<option value="${esc(x)}" ${x === a ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>${f.tip === 'lista' ? `<button type="button" class="b-ic" data-adauga="${f.lista}" data-la="${id}" aria-label="${LISTE[f.lista].nou}" title="${LISTE[f.lista].nou}">${ic('plus')}</button>` : ''}</div>${aj}</div>`;
         }
         if (f.tip === 'imagine') return `<div class="camp">${et}<div class="incarca-img" data-c="${f.c}"><div class="cadru-img"></div><input type="file" id="${id}" accept="${A.IMAGINI.map(x => '.' + x).join()}"><button type="button" class="b-text" data-scoate>${ic('x')} Scoate imaginea</button></div></div>`;
         if (f.tip === 'fisier') return `<div class="camp">${et}<div class="incarca-doc" data-c="${f.c}"><p class="doc-curent"></p><input type="file" id="${id}" accept="${(f.permise || Object.keys(A.TIPURI)).map(x => '.' + x).join()}"><small>Formate: ${(f.permise || Object.keys(A.TIPURI)).join(', ').toUpperCase()}. Cel mult 50 MB.</small></div></div>`;
@@ -224,6 +226,17 @@
             inp.addEventListener('change', () => { const f = inp.files[0]; if (!f) return; try { A.verifica(f, A.IMAGINI); scoase.delete(c); arata(URL.createObjectURL(f)); } catch (e) { inp.value = ''; A.mesaj(e.message, true); } });
             sc.addEventListener('click', () => { inp.value = ''; scoase.add(c); arata(''); A.nesalvat = true; });
         });
+        const foc = $('c-focalizare'), poza = F.querySelector('[data-c=imagine] .cadru-img');
+        if (foc && poza) {
+            const aseaza = () => { poza.style.setProperty('--foc', foc.value || '50% 50%'); };
+            aseaza(); foc.addEventListener('change', aseaza); poza.classList.add('cu-focus');
+            poza.addEventListener('click', e => {
+                if (!poza.querySelector('img')) return;
+                const b = poza.getBoundingClientRect(), pr = (v, a, l) => Math.round(Math.min(1, Math.max(0, (v - a) / l)) * 100), v = `${pr(e.clientX, b.left, b.width)}% ${pr(e.clientY, b.top, b.height)}%`;
+                foc.querySelector('[data-punct]')?.remove();
+                const o = new Option('Punct ales pe poză', v, true, true); o.dataset.punct = ''; foc.add(o); aseaza(); A.nesalvat = true;
+            });
+        }
         F.querySelectorAll('.incarca-doc').forEach(z => {
             const u = A.urlSigur(r[z.dataset.c]), def = toate.find(f => f.c === z.dataset.c), inp = z.querySelector('input');
             z.querySelector('.doc-curent').innerHTML = u ? `${ic('file-text')} <a href="${esc(u)}" target="_blank" rel="noopener">Fișierul actual (${esc(A.extensie(new URL(u).pathname).toUpperCase())})</a>. Alege altul doar dacă vrei să îl înlocuiești.` : 'Niciun fișier încărcat.';
@@ -272,7 +285,7 @@
                 const incarcate = [];
                 try {
                     for (const [f, x] of fisiere) {
-                        rand[f.c] = await A.incarcaFisier(x, f.dosar, { imagine: f.tip === 'imagine' });
+                        rand[f.c] = await A.incarcaFisier(x, f.dosar, { imagine: f.tip === 'imagine', variante: f.variante });
                         incarcate.push(rand[f.c]);
                         if (f.format) rand[f.format] = A.extensie(x.name).toUpperCase();
                     }
