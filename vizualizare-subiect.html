@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <title>Vizualizare Subiect - Revista de Istorie</title>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -62,6 +63,13 @@
             transform: translateY(-2px);
         }
 
+        .pdf-inapoi { color: #C29B53; font-size: 1.2rem; padding: 6px 14px 6px 0; }
+        .pdf-title { flex: 1; }
+        [hidden] { display: none !important; }
+        .stare-mesaj { color: #FAF6F0; text-align: center; padding: 60px 20px; }
+        .stare-mesaj button, .stare-mesaj a { background: #C29B53; color: #1C1611; border: 0; border-radius: 4px; padding: 10px 18px; margin-top: 15px; font-weight: 600; cursor: pointer; display: inline-block; text-decoration: none; }
+        .anunt-copie { background: #5C1E18; color: #fff; text-align: center; padding: 8px 14px; font-size: .85rem; }
+
         /* Containerul pentru PDF */
         .pdf-container {
             flex: 1;
@@ -98,40 +106,15 @@
 <body>
 
     <header class="pdf-header">
-        <h1 class="pdf-title" id="document-title">Subiect Bacalaureat</h1>
-        <a href="#" id="download-button" class="btn-download" download>
-            <i class="fa-solid fa-cloud-arrow-down"></i> DESCARCĂ PDF
-        </a>
+        <a href="bac.html" class="pdf-inapoi" aria-label="Înapoi la subiecte"><i class="fa-solid fa-arrow-left"></i></a>
+        <h1 class="pdf-title" id="document-title">Se încarcă subiectul...</h1>
+        <a id="download-button" class="btn-download" hidden><i class="fa-solid fa-cloud-arrow-down"></i> DESCARCĂ</a>
     </header>
+    <div class="pdf-container" id="pdf-container"></div>
 
-    <div class="pdf-container">
-        <iframe id="pdf-viewer" src="" allowfullscreen></iframe>
-    </div>
-
-    <script>
-        // Citim parametrii trimiși în URL (url-ul pdf-ului și titlul)
-        const params = new URLSearchParams(window.location.search);
-        const pdfUrl = params.get('url');
-        const titluDoc = params.get('titlu');
-
-        if (pdfUrl) {
-            // Folosim Google Docs Viewer: afișează TOATE paginile documentului,
-            // cu scroll, în mod identic pe telefon, tabletă și desktop
-            // (spre deosebire de vizualizatorul nativ din browser, care pe mobil
-            // arăta uneori doar prima pagină).
-            const viewerUrl = "https://docs.google.com/viewer?embedded=true&url=" + encodeURIComponent(pdfUrl);
-
-            document.getElementById('pdf-viewer').src = viewerUrl;
-            document.getElementById('download-button').href = pdfUrl;
-
-            if (titluDoc) {
-                document.getElementById('document-title').innerText = decodeURIComponent(titluDoc).toUpperCase();
-                document.title = decodeURIComponent(titluDoc) + " - Revista de Istorie";
-            }
-        } else {
-            document.getElementById('document-title').innerText = "EROARE: Documentul nu a fost găsit.";
-        }
-    </script>
-
+    <script src="js/vendor/supabase.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/vizualizare.js"></script>
 </body>
 </html>

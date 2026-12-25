@@ -3,8 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <title>Rezultate Căutare - Revista de Istorie</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <meta name="description" content="Revista de Istorie: articole, proiecte ale elevilor și subiecte pentru Bacalaureat la istorie.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
     <style>
@@ -22,136 +26,72 @@
 </head>
 <body>
 
-    <!-- Header-ul tău simplificat pentru navigare înapoi -->
-    <header class="main-header" style="background: #1C1611; padding: 15px 0;">
-        <div class="container" style="display: flex; justify-content: space-between; align-items: center; max-width: 1000px; margin: 0 auto; padding: 0 20px;">
-            <div class="logo" style="color: #fff; display: flex; align-items: center; gap: 10px; cursor: pointer;" onclick="window.location.href='index.html'">
-                <i class="fa-solid fa-greece-building" style="color: #C29B53;"></i>
-                <span style="font-family: 'Cinzel', serif; font-weight: bold; letter-spacing: 1px;">REVISTA DE ISTORIE</span>
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <div class="citat">„Cine nu cunoaște trecutul, este condamnat să-l repete.” – <span class="autor">George Santayana</span></div>
+            <div class="top-bar-right">
+                <form class="search-box" action="rezultate-cautare.html" method="get" role="search">
+                    <input type="search" name="q" placeholder="Caută în site..." aria-label="Caută în site">
+                    <button type="submit" aria-label="Caută"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </form>
             </div>
-            <a href="index.html" style="color: #C29B53; text-decoration: none; font-size: 0.9rem; font-weight: 500;"><i class="fa-solid fa-arrow-left"></i> Înapoi la site</a>
+        </div>
+    </div>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <a class="logo" href="index.html" aria-label="Revista de Istorie - prima pagină">
+                <i class="fa-solid fa-landmark logo-icon"></i>
+                <span class="logo-text"><span class="logo-sus">REVISTA</span><span class="logo-jos">DE ISTORIE</span></span>
+            </a>
+            <button type="button" class="nav-toggle" aria-label="Deschide meniul" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">ACASĂ</a></li>
+                    <li><a href="articole.html">ARTICOLE</a></li>
+                    <li><a href="proiecte.html">PROIECTELE ELEVILOR</a></li>
+                    <li><a href="bac.html">SUBIECTE BAC</a></li>
+                    <li><a href="despre.html">DESPRE REVISTĂ</a></li>
+                </ul>
+            </nav>
         </div>
     </header>
 
     <main class="results-container">
-        <h2 class="search-title">Rezultatele căutării pentru: „<span id="search-term-text" style="color: #C29B53;">...</span>”</h2>
-        
-        <div id="loading-status" style="text-align: center; color: #8C8275; padding: 40px 0;">
-            <i class="fa-solid fa-spinner fa-spin" style="font-size: 1.5rem; margin-bottom: 10px;"></i>
-            <p style="margin: 0;">Se caută în baza de date...</p>
-        </div>
-
-        <div id="results-target"></div>
+        <h2 class="search-title">Rezultatele căutării pentru: „<span id="search-term-text" class="text-gold">...</span>”</h2>
+        <div id="results-target"><p class="se-incarca"><i class="fa-solid fa-spinner fa-spin"></i> Se caută în baza de date...</p></div>
     </main>
 
-    <!-- INJECTARE SUPABASE -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script>
-        const SUPABASE_URL = "https://vkulkgccczdvvjweduos.supabase.co";
-        const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZrdWxrZ2NjY3pkdnZqd2VkdW9zIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMzNTE1NTEsImV4cCI6MjA5ODkyNzU1MX0.FttuCZisUYebymZZgIZ75YSB12CrNXZh4naJzbVSn8E";
-        const _supabaseSearch = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <div class="footer-citat">
+                <p class="citat-text">„Istoria este învățătoarea vieții.”</p>
+                <p class="citat-autor">— Cicero</p>
+            </div>
+            <div class="footer-newsletter">
+                <h4>ABONEAZĂ-TE LA NOUTĂȚI (INDISPONIBIL)</h4>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Indisponibil temporar..." aria-label="Email" disabled>
+                    <button type="submit" disabled>ABONEAZĂ-TE</button>
+                </form>
+            </div>
+            <div class="footer-right">
+                <h4>LINKURI UTILE</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Acasă</a></li>
+                    <li><a href="articole.html">Articole</a></li>
+                    <li><a href="proiecte.html">Proiecte Elevi</a></li>
+                    <li><a href="bac.html">Subiecte BAC</a></li>
+                    <li><a href="despre.html">Despre revistă</a></li>
+                </ul>
+                <p class="copyright">&copy; 2026 Revista de Istorie. Toate drepturile rezervate.</p>
+            </div>
+        </div>
+    </footer>
 
-        async function pornesteCautarea() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const query = urlParams.get('q');
-
-            if (!query) {
-                document.getElementById('loading-status').innerHTML = "❌ Nu a fost introdus niciun termen de căutare.";
-                return;
-            }
-
-            document.getElementById('search-term-text').innerText = query;
-
-            try {
-                // Executăm căutări paralele în cele 3 tabele folosind filtrul ilike (case-insensitive)
-                const [artRes, projRes, bacRes] = await Promise.all([
-                    _supabaseSearch.from('articole').select('id, titlu, categorie').ilike('titlu', `%${query}%`),
-                    _supabaseSearch.from('proiecte').select('id, nume_proiect, elev').ilike('nume_proiect', `%${query}%`),
-                    _supabaseSearch.from('subiecte_bac').select('an, sesiune, profil, fisier_url').ilike('sesiune', `%${query}%`)
-                ]);
-
-                document.getElementById('loading-status').style.display = 'none';
-                const target = document.getElementById('results-target');
-                let htmlTotal = "";
-                let areRezultate = false;
-
-                // 1. AFIȘARE ARTICOLE GĂSITE
-                if (artRes.data && artRes.data.length > 0) {
-                    areRezultate = true;
-                    htmlTotal += `<div class="section-group"><h3>📰 Articole (${artRes.data.length})</h3>`;
-                    artRes.data.forEach(art => {
-                        htmlTotal += `
-                            <div class="result-item" onclick="window.location.href='articol.html?id=${art.id}'">
-                                <div class="result-info">
-                                    <h4>${art.titlu}</h4>
-                                    <p>Categorie: ${art.categorie || 'General'}</p>
-                                </div>
-                                <span class="badge-type">Articol</span>
-                            </div>`;
-                    });
-                    htmlTotal += `</div>`;
-                }
-
-                // 2. AFIȘARE PROIECTE GĂSITE
-                if (projRes.data && projRes.data.length > 0) {
-                    areRezultate = true;
-                    htmlTotal += `<div class="section-group"><h3>📜 Proiectele Elevilor (${projRes.data.length})</h3>`;
-                    projRes.data.forEach(p => {
-                        htmlTotal += `
-                            <div class="result-item" onclick="window.location.href='proiect.html?id=${p.id}'">
-                                <div class="result-info">
-                                    <h4>${p.nume_proiect}</h4>
-                                    <p>Realizat de: ${p.elev || 'Elev'}</p>
-                                </div>
-                                <span class="badge-type" style="background:#C29B53; color:#1C1611;">Proiect</span>
-                            </div>`;
-                    });
-                    htmlTotal += `</div>`;
-                }
-
-                // 3. AFIȘARE SUBIECTE BAC GĂSITE (sau după an)
-                // Dacă nu găsește după sesiune, mai facem o verificare rapidă după an dacă query-ul e număr
-                let dateBac = bacRes.data || [];
-                if (dateBac.length === 0 && !isNaN(query)) {
-                    const { data: bacAn } = await _supabaseSearch.from('subiecte_bac').select('an, sesiune, profil, fisier_url').eq('an', parseInt(query));
-                    if (bacAn) dateBac = bacAn;
-                }
-
-                if (dateBac.length > 0) {
-                    areRezultate = true;
-                    htmlTotal += `<div class="section-group"><h3>🎓 Subiecte BAC (${dateBac.length})</h3>`;
-                    dateBac.forEach(b => {
-                        // Folosim noul sistem implementat anterior: deschidere în pagina de vizualizare custom
-                        const vizUrl = `vizualizare-subiect.html?url=${encodeURIComponent(b.fisier_url)}&titlu=${encodeURIComponent('BAC ' + b.an + ' ' + b.sesiune)}`;
-                        htmlTotal += `
-                            <div class="result-item" onclick="window.open('${vizUrl}', '_blank')">
-                                <div class="result-info">
-                                    <h4>BAC Istorie ${b.an} - ${b.sesiune}</h4>
-                                    <p>Profil: ${b.profil || 'Toate profilurile'}</p>
-                                </div>
-                                <span class="badge-type" style="background:#8C8275;">Subiect BAC</span>
-                            </div>`;
-                    });
-                    htmlTotal += `</div>`;
-                }
-
-                if (!areRezultate) {
-                    target.innerHTML = `
-                        <div style="text-align:center; padding:40px; color:#666;">
-                            <i class="fa-solid fa-folder-open" style="font-size:2.5rem; color:#DCD5C9; margin-bottom:15px;"></i>
-                            <p>Nu s-a găsit niciun rezultat potrivit pentru „${query}”. Încearcă alte cuvinte cheie (ex: „2026”, „Mediu”, „Modern”).</p>
-                        </div>`;
-                } else {
-                    target.innerHTML = htmlTotal;
-                }
-
-            } catch (err) {
-                console.error(err);
-                document.getElementById('loading-status').innerHTML = "❌ A apărut o eroare neașteptată la căutare.";
-            }
-        }
-
-        window.addEventListener('DOMContentLoaded', pornesteCautarea);
-    </script>
+    <script src="js/vendor/supabase.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/cautare.js"></script>
 </body>
 </html>

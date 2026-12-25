@@ -3,13 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <title>Vizualizare Proiect - Revista de Istorie</title>
+    <meta name="description" content="Revista de Istorie: articole, proiecte ale elevilor și subiecte pentru Bacalaureat la istorie.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
-
     <style>
         .project-single-container {
             background: #1c1611;
@@ -32,19 +33,6 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-        }
-        .project-single-hero .format-badge {
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            background: #e74c3c;
-            color: #fff;
-            padding: 6px 12px;
-            font-weight: 800;
-            font-size: 0.8rem;
-            border-radius: 4px;
-            text-transform: uppercase;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
         }
         .project-single-header h1 {
             font-family: 'Cinzel', serif;
@@ -107,28 +95,30 @@
 
     <div class="top-bar">
         <div class="container top-bar-content">
-            <div class="citat">„Istoria este învățătoarea vieții.”</div>
+            <div class="citat">„Cine nu cunoaște trecutul, este condamnat să-l repete.” – <span class="autor">George Santayana</span></div>
             <div class="top-bar-right">
+                <form class="search-box" action="rezultate-cautare.html" method="get" role="search">
+                    <input type="search" name="q" placeholder="Caută în site..." aria-label="Caută în site">
+                    <button type="submit" aria-label="Caută"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </form>
             </div>
         </div>
     </div>
 
     <header class="main-header">
         <div class="container header-content">
-            <div class="logo">
-                <i class="fa-solid fa-greece-building logo-icon"></i>
-                <div class="logo-text">
-                    <h1>REVISTA</h1>
-                    <h2>DE ISTORIE</h2>
-                </div>
-            </div>
-            <button class="nav-toggle" onclick="document.querySelector('.main-nav').classList.toggle('is-open')" aria-label="Deschide meniul">
-                <i class="fa-solid fa-bars"></i>
-            </button>
+            <a class="logo" href="index.html" aria-label="Revista de Istorie - prima pagină">
+                <i class="fa-solid fa-landmark logo-icon"></i>
+                <span class="logo-text"><span class="logo-sus">REVISTA</span><span class="logo-jos">DE ISTORIE</span></span>
+            </a>
+            <button type="button" class="nav-toggle" aria-label="Deschide meniul" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
             <nav class="main-nav">
                 <ul>
                     <li><a href="index.html">ACASĂ</a></li>
-                    <li><a href="proiecte.html" class="active">PROIECTELE ELEVILOR</a></li>
+                    <li><a href="articole.html">ARTICOLE</a></li>
+                    <li><a href="proiecte.html" class="active" aria-current="page">PROIECTELE ELEVILOR</a></li>
+                    <li><a href="bac.html">SUBIECTE BAC</a></li>
+                    <li><a href="despre.html">DESPRE REVISTĂ</a></li>
                 </ul>
             </nav>
         </div>
@@ -136,99 +126,40 @@
 
     <main class="container">
         <div class="project-single-container" id="project-loader-container">
-            <p style="text-align:center; color:#aaa; padding:50px;">Se încarcă detaliile proiectului...</p>
+            <p class="se-incarca">Se încarcă detaliile proiectului...</p>
         </div>
     </main>
 
     <footer class="main-footer">
-        <div class="container footer-content" style="text-align: center;">
-            <p>© 2026 Revista de Istorie. Proiect realizat de elevi.</p>
+        <div class="container footer-content">
+            <div class="footer-citat">
+                <p class="citat-text">„Istoria este învățătoarea vieții.”</p>
+                <p class="citat-autor">— Cicero</p>
+            </div>
+            <div class="footer-newsletter">
+                <h4>ABONEAZĂ-TE LA NOUTĂȚI (INDISPONIBIL)</h4>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Indisponibil temporar..." aria-label="Email" disabled>
+                    <button type="submit" disabled>ABONEAZĂ-TE</button>
+                </form>
+            </div>
+            <div class="footer-right">
+                <h4>LINKURI UTILE</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Acasă</a></li>
+                    <li><a href="articole.html">Articole</a></li>
+                    <li><a href="proiecte.html">Proiecte Elevi</a></li>
+                    <li><a href="bac.html">Subiecte BAC</a></li>
+                    <li><a href="despre.html">Despre revistă</a></li>
+                </ul>
+                <p class="copyright">&copy; 2026 Revista de Istorie. Toate drepturile rezervate.</p>
+            </div>
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script>
-        const SUPABASE_URL = "https://vkulkgccczdvvjweduos.supabase.co";
-        const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZrdWxrZ2NjY3pkdnZqd2VkdW9zIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMzNTE1NTEsImV4cCI6MjA5ODkyNzU1MX0.FttuCZisUYebymZZgIZ75YSB12CrNXZh4naJzbVSn8E";
-        const _supabaseSingleProj = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-        function romanizeaza(num) {
-            if (num == 0 || num === "0") return "Pregătitoare";
-            if (isNaN(num)) return num;
-            var digits = String(+num).split(""),
-                key = ["","C","CC","CCC","CD","D","DC","DCC","DCCC","CM",
-                       "","X","XX","XXX","XL","L","LX","LXX","LXXX","XC",
-                       "","I","II","III","IV","V","VI","VII","VIII","IX"],
-                roman = "", i = 3;
-            while (i--) roman = (key[+digits.pop() + (i * 10)] || "") + roman;
-            return Array(+digits.join("") + 1).join("M") + roman;
-        }
-
-        async function incarcaDetaliiProiect() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const proiectId = urlParams.get('id');
-
-            const container = document.getElementById('project-loader-container');
-
-            if (!proiectId) {
-                container.innerHTML = "<p style='color:red; text-align:center;'>Proiectul nu a fost găsit (ID lipsă).</p>";
-                return;
-            }
-
-            const { data: proj, error } = await _supabaseSingleProj
-                .from('proiecte')
-                .select('*')
-                .eq('id', proiectId)
-                .single();
-
-            if (error || !proj) {
-                container.innerHTML = "<p style='color:red; text-align:center;'>Eroare la preluarea datelor din baza de date.</p>";
-                return;
-            }
-
-            // Configurare elemente dinamice
-            const poza = proj.imagine_url || 'https://images.unsplash.com/photo-1547483238-f400e65ccd56?auto=format&fit=crop&q=80&w=1200';
-            const formatFisier = (proj.tip_fisier || 'PDF').toUpperCase();
-            
-            // Verificare premiu
-            const blockPremiu = proj.premiu 
-                ? `<div class="meta-item" style="color:#ffcc00; font-weight:bold;"><i class="fa-solid fa-trophy"></i> Premiu: <strong>${proj.premiu}</strong></div>` 
-                : '';
-
-            // Mapare culori fundal badge în funcție de tip
-            let badgeBg = '#e74c3c'; // pdf default
-            if(formatFisier === 'DOCX' || formatFisier === 'DOC') badgeBg = '#2980b9';
-            if(formatFisier === 'PPTX' || formatFisier === 'PPT') badgeBg = '#d35400';
-            if(formatFisier === 'ZIP' || formatFisier === 'RAR') badgeBg = '#f39c12';
-            if(formatFisier === 'HTML') badgeBg = '#e44d26';
-
-            container.innerHTML = `
-                <div class="project-single-hero">
-                    <img src="${poza}" alt="${proj.nume_proiect}">
-                    <span class="format-badge" style="background-color: ${badgeBg};">${formatFisier}</span>
-                </div>
-
-                <div class="project-single-header">
-                    <h1>${proj.nume_proiect}</h1>
-                </div>
-
-                <div class="project-meta-box">
-                    <div class="meta-item"><i class="fa-solid fa-user"></i> Elevi: <strong>${proj.elev}</strong></div>
-                    <div class="meta-item"><i class="fa-solid fa-graduation-cap"></i> Clasa: <strong>Clasa a ${romanizeaza(proj.clasa)}-a</strong></div>
-                    <div class="meta-item"><i class="fa-solid fa-award"></i> Concurs: <strong>${proj.concurs || 'Eveniment'}</strong></div>
-                    ${blockPremiu}
-                </div>
-
-                <div class="download-section">
-                    <p style="color:#aaa; margin-bottom: 20px; font-size:0.9rem;">Apasă pe butonul de mai jos pentru a deschide sau descărca materialul complet realizat.</p>
-                    <a href="${proj.fisier_url || '#'}" target="_blank" class="btn-download-main">
-                        <i class="fa-solid fa-cloud-arrow-down"></i> DESCHIDE / DESCARCĂ PROIECTUL
-                    </a>
-                </div>
-            `;
-        }
-
-        window.addEventListener('DOMContentLoaded', incarcaDetaliiProiect);
-    </script>
+    <script src="js/vendor/supabase.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/proiect.js"></script>
 </body>
 </html>

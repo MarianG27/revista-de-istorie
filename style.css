@@ -1787,3 +1787,165 @@ body {
     color: #c29b53 !important;
 }
 
+
+/* ==========================================
+   COMPONENTE COMUNE (reconstruire decembrie 2026)
+   ========================================== */
+[hidden] { display: none !important; }
+
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+
+/* Stări: încărcare, gol, eroare */
+.se-incarca, .stare-mesaj {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 30px 15px;
+    color: #6E6458;
+    font-size: 0.9rem;
+}
+.stare-mesaj i { color: var(--gold); font-size: 1.6rem; margin-bottom: 8px; }
+.stare-mesaj .btn-citeste { margin-top: 20px; }
+.project-single-container .stare-mesaj, .project-single-container .se-incarca { color: #ccc; }
+.btn-reincearca {
+    margin-top: 14px;
+    padding: 9px 18px;
+    border: 0;
+    border-radius: 3px;
+    background: #5C1E18;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+.anunt-copie { background: #5C1E18; color: #fff; text-align: center; padding: 8px 14px; font-size: 0.85rem; }
+
+/* Antet */
+.logo { text-decoration: none; }
+.logo-text, .logo-sus, .logo-jos { display: block; font-family: 'Cinzel', serif; }
+.logo-sus { font-size: 1.6rem; letter-spacing: 2px; line-height: 1; color: var(--text-light); }
+.logo-jos { font-size: 1.1rem; letter-spacing: 4px; line-height: 1.6; color: var(--gold); }
+.search-box input { background: transparent; color: var(--text-dark); }
+
+/* Slider prima pagină */
+.hero-slider { position: relative; overflow: hidden; border-radius: 6px; min-width: 0; }
+.slider-container-inner { height: 100%; }
+.slider-track { display: flex; height: 100%; transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+.slider-item { flex: 0 0 100%; overflow: hidden; background: var(--dark-brown); }
+.slider-fundal { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.slider-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(28, 22, 17, 0.9) 30%, rgba(28, 22, 17, 0.2) 100%);
+}
+.slider-content { position: relative; z-index: 2; }
+.badge-container { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+.badge-slider { padding: 4px 10px; font-size: 0.75rem; font-weight: 700; border-radius: 3px; display: inline-flex; align-items: center; gap: 5px; }
+.badge-popular { background: var(--gold); color: var(--dark-brown); }
+.badge-recomandat { background: #8C251C; color: #fff; }
+.slider-dots { left: 50px; bottom: 24px; }
+.slider-dots .dot { width: 12px; height: 12px; padding: 0; border: 0; transition: background-color 0.3s, transform 0.2s; }
+.slider-dots .dot.active { background-color: var(--gold); transform: scale(1.2); }
+
+/* Subiecte BAC pe prima pagină */
+.latest-articles-section, .bac-section { min-width: 0; }
+.bac-home-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+.bac-card, .subject-card {
+    background: #fff;
+    border: 1px solid #DCD5C9;
+    border-radius: 6px;
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.bac-card:hover, .subject-card:hover { transform: translateY(-6px); box-shadow: 0 12px 20px rgba(28, 22, 17, 0.1); }
+.bac-card img { width: 100%; height: 100px; object-fit: cover; display: block; }
+.bac-card-info { padding: 12px; }
+.bac-card h4, .subject-card h4 { font-family: 'Cinzel', serif; font-size: 1rem; line-height: 1.25; margin-bottom: 6px; color: var(--dark-brown); }
+.bac-card p, .subject-card p { font-size: 0.8rem; color: #554E48; }
+.bac-card p i, .subject-card p i { color: var(--gold); margin-right: 4px; }
+@media (min-width: 993px) and (max-width: 1500px) {
+    /* Coloana din dreapta e prea îngustă pentru trei carduri alăturate. */
+    .bac-home-grid { grid-template-columns: 1fr; }
+    .bac-home-grid .bac-card { display: flex; }
+    .bac-home-grid .bac-card img { width: 90px; height: auto; min-height: 76px; }
+}
+@media (max-width: 576px) { .bac-home-grid { grid-template-columns: 1fr; } }
+
+/* Pagina de subiecte BAC */
+.bac-main { width: 90%; max-width: 1200px; margin: 40px auto; }
+.bac-main .bac-filter-grid { background: #fff; border: 1px solid #DCD5C9; border-radius: 6px; padding: 20px; margin: 0 auto 40px; max-width: 900px; }
+.bac-filter-grid label { display: block; margin-bottom: 5px; font-size: 0.7rem; font-weight: 700; color: #6E6458; text-transform: uppercase; }
+.filter-select { width: 100%; padding: 10px 15px; background: #fff; border: 1px solid #DCD5C9; border-radius: 4px; color: #554E48; font: 500 0.85rem 'Inter', sans-serif; cursor: pointer; }
+.year-separator { display: flex; align-items: center; gap: 15px; margin: 35px 0 20px; font: 700 1.4rem 'Cinzel', serif; color: var(--dark-brown); }
+.year-separator::after { content: ''; flex: 1; height: 1px; background: #DCD5C9; }
+.subjects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.subject-card { padding: 20px; }
+@media (max-width: 768px) { .subjects-grid { grid-template-columns: 1fr; } }
+
+/* Articole */
+.main-content-layout > * { min-width: 0; }
+.art-badges { position: absolute; top: 10px; left: 10px; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+.art-badges .art-badge-tag { position: static; }
+.art-badge-recomandat { background: var(--gold); color: var(--dark-brown); }
+.filter-tags { flex-wrap: nowrap; }
+.pop-art-item { text-decoration: none; color: inherit; }
+.pop-art-item:hover h5 { color: #5C1E18; }
+.categories-list button { width: 100%; display: flex; justify-content: space-between; align-items: center; background: none; border: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; }
+.categories-list button:hover { color: #5C1E18; }
+.categories-list .cat-total { border-bottom: 0; font-weight: 700; }
+.pag-btn:disabled { opacity: 0.4; cursor: default; background: #fff; color: var(--text-dark); border-color: #DCD5C9; }
+.link-inapoi { display: block; margin-bottom: 18px; color: #5C1E18; font-size: 0.85rem; font-weight: 600; text-decoration: none; }
+.eticheta-categorie { background: var(--gold); color: var(--dark-brown); padding: 4px 12px; font-weight: 700; font-size: 0.75rem; border-radius: 3px; letter-spacing: 1px; }
+.single-article-title, .project-single-header h1 { overflow-wrap: anywhere; }
+
+/* Proiecte */
+.file-badge { width: auto; min-width: 45px; padding: 0 8px; background: #6E6458; }
+.download-section p { color: #ccc; margin-bottom: 20px; font-size: 0.9rem; }
+
+/* Căutare */
+.result-item { color: inherit; text-decoration: none; gap: 15px; }
+.badge-type { white-space: nowrap; }
+.badge-proiect { background: var(--gold) !important; color: var(--dark-brown) !important; }
+.badge-bac { background: #6E6458 !important; }
+
+/* Despre */
+.team-card { background: #FAF6F0; border: 1px solid #EAE5DC; padding: 35px 25px; width: 300px; text-align: center; border-radius: 4px; transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; }
+.team-card:hover { transform: translateY(-6px); box-shadow: 0 12px 20px rgba(28, 22, 17, 0.08); border-color: var(--gold); }
+
+/* Subsol */
+.newsletter-form input, .newsletter-form button { min-width: 0; }
+.newsletter-form input:disabled { background: #2d2722; border: 1px solid #443c35; color: #A59E95; cursor: not-allowed; }
+.newsletter-form button:disabled { background: #554e48; color: #cfc8bf; cursor: not-allowed; }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+.footer-links a { color: var(--text-light); text-decoration: none; font-size: 0.85rem; }
+.footer-links a:hover { color: var(--gold); }
+.copyright { color: #A59E95; }
+
+@media (max-width: 768px) {
+    .logo-sus { font-size: 1.25rem; }
+    .logo-jos { font-size: 0.8rem; letter-spacing: 2px; }
+    .top-bar-right .search-box input { flex: 1; }
+    .page-banner h2 { font-size: 1.5rem; }
+}
+@media (max-width: 576px) {
+    .slider-dots { left: 20px; bottom: 16px; }
+    .single-article-title { font-size: 1.8rem !important; }
+    .single-article-content { font-size: 1.1rem !important; text-align: left !important; }
+    .project-single-container { padding: 18px !important; }
+    .project-single-hero { height: 230px !important; }
+    .project-single-header h1 { font-size: 1.5rem !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+/* Spațiere și etichete */
+.proiecte-page-wrapper { margin-top: 30px; margin-bottom: 50px; }
+.file-badge { left: auto; }
+.btn-download-main { background: var(--gold) !important; box-shadow: none !important; }
+.btn-download-main:hover { background: #E0B86F !important; }

@@ -1,0 +1,22 @@
+# De două ori pe zi citește baza de date (ca Supabase să nu o pună în pauză pentru inactivitate)
+# și actualizează copia de rezervă afișată de site când baza nu răspunde.
+name: Copie de rezerva
+on:
+  schedule:
+    - cron: '17 5,17 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  copie:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tools/copie-rezerva.mjs
+      - run: |
+          git add data/copie-rezerva.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Actualizare copie de rezerva"
+          git push
