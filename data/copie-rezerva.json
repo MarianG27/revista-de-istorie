@@ -1,43 +1,29 @@
 {
- "salvat_la": "2026-12-25T17:43:52.466Z",
+ "salvat_la": "2026-12-25T19:03:01.014Z",
  "tabele": {
   "articole": [
    {
-    "titlu": "info",
-    "continut": "2jiajwdaw",
-    "imagine": "https://vkulkgccczdvvjweduos.supabase.co/storage/v1/object/public/imagini-articole/articole/0.13623868814496176.PNG",
-    "autor": "demo",
-    "created_at": "2026-09-10T07:41:37.139541+00:00",
-    "categorie": "DEMO",
-    "id": 46,
-    "recomandat": true,
-    "vizualizari": 0,
-    "status": "publicat",
-    "publicat_la": "2026-09-10T07:41:37.139541+00:00",
-    "actualizat_la": "2026-09-10T07:41:37.139541+00:00",
-    "descriere": null,
-    "rezumat": "2jiajwdaw"
-   },
-   {
     "titlu": "Domnia lui Ștefan cel Mare: Diplomație și Război la Dunăre",
-    "continut": "Ștefan cel Mare, domnitorul Moldovei timp de aproape jumătate de secol, a rămas în conștiința poporului român drept un simbol al rezistenței antiotomane. Însă succesul său nu s-a datorat doar victoriilor pe câmpul de luptă, ci și unei strategii diplomatice extrem de abile.\n\nConfruntat cu expansiunea uriașă a Imperiului Otoman condus de Mahomed al II-lea (cuceritorul Constantinopolului), Ștefan a transformat Moldova într-o fortăreață regională. Pe plan militar, el folosea tactica „pământului pârjolit” și hărțuirea constantă a armatelor invadatoare, atrăgându-le în locuri strâmte și mlăștinoase, așa cum s-a întâmplat în celebra Bătălie de la Vaslui (Podul Înalt) din 1475. Pe plan politic, el a știut când să încheie alianțe strategice cu vecinii săi — Polonia și Ungaria — și când să negocieze, asigurând independența țării sale într-o perioadă în care marile regate din jur cedau rând pe rând în fața sultanului.",
-    "imagine": "https://vkulkgccczdvvjweduos.supabase.co/storage/v1/object/public/imagini-articole/articole/0.2345870415120045.avif",
+    "continut": "Ștefan cel Mare, domnitorul Moldovei timp de aproape jumătate de secol, a rămas în conștiința poporului român drept un simbol al rezistenței antiotomane. Însă succesul său nu s-a datorat doar victoriilor pe câmpul de luptă, ci și unei strategii diplomatice extrem de abile.\n\n![Cetatea de Scaun a Sucevei. Foto: Cezar Suceveanu, CC BY 3.0, Wikimedia Commons](assets/articole/cetatea-suceava-v.webp)\n\nConfruntat cu expansiunea uriașă a Imperiului Otoman condus de Mahomed al II-lea (cuceritorul Constantinopolului), Ștefan a transformat Moldova într-o fortăreață regională. Pe plan militar, el folosea tactica „pământului pârjolit” și hărțuirea constantă a armatelor invadatoare, atrăgându-le în locuri strâmte și mlăștinoase, așa cum s-a întâmplat în celebra Bătălie de la Vaslui (Podul Înalt) din 1475. Pe plan politic, el a știut când să încheie alianțe strategice cu vecinii săi — Polonia și Ungaria — și când să negocieze, asigurând independența țării sale într-o perioadă în care marile regate din jur cedau rând pe rând în fața sultanului.",
+    "imagine": "assets/articole/stefan-cel-mare-v.webp",
     "autor": "DEMO",
     "created_at": "2026-07-09T19:52:07.247391+00:00",
     "categorie": "Istoria Românilor",
     "id": 33,
     "recomandat": false,
-    "vizualizari": 8,
+    "vizualizari": 9,
     "status": "publicat",
     "publicat_la": "2026-07-09T19:52:07.247391+00:00",
-    "actualizat_la": "2026-07-09T19:52:07.247391+00:00",
+    "actualizat_la": "2026-12-25T19:02:19.55236+00:00",
     "descriere": null,
-    "rezumat": "Ștefan cel Mare, domnitorul Moldovei timp de aproape jumătate de secol, a rămas în conștiința poporului român drept un simbol al rezistenței antiotomane. Însă succesul său nu s-a datorat doar victoriilor pe câmpul de luptă, ci și unei strategii diplomatice ext"
+    "rezumat": "Ștefan cel Mare, domnitorul Moldovei timp de aproape jumătate de secol, a rămas în conștiința poporului român drept un simbol al rezistenței antiotomane. Însă succesul său nu s-a datorat doar victoriilor pe câmpul de luptă, ci și unei strategii diplomatice ext",
+    "sursa_imagine": "Constantin Lecca, „Ștefan cel Mare”, domeniu public, Wikimedia Commons",
+    "focalizare": "50% 24%"
    },
    {
     "titlu": "Alexandru cel Mare și Tactica Falangei Macedonene",
-    "continut": "Cum a reușit un tânăr rege de doar 20 de ani să îngenuncheze cel mai mare imperiu al vremii sale? Secretul lui Alexandru cel Mare a stat în geniul său strategic și în perfecționarea unei arme moștenite de la tatăl său, Filip al II-lea: falanga macedoneană.\n\nSpre deosebire de formațiile clasice grecești, soldații lui Alexandru erau înarmați cu o suliță uriașă numită sarissa, care avea o lungime cuprinsă între 4 și 6 metri. Organizați în blocuri compacte de câte 256 de oameni, primele cinci rânduri își îndreptau sulițele orizontal spre inamic, creând un zid impenetrabil de vârfuri ascuțite. În timp ce falanga bloca și măcina centrul armatei persane, Alexandru folosea cavaleria de elită pentru a lansa atacuri fulgerătoare și decisive direct în flancurile vulnerabile ale adversarului. Această tactică i-a adus victorii legendare la Issus și Gaugamela, transformându-l într-unul dintre cei mai mari cuceritori din istoria lumii.",
-    "imagine": "https://vkulkgccczdvvjweduos.supabase.co/storage/v1/object/public/imagini-articole/articole/0.8695270950431394.avif",
+    "continut": "Cum a reușit un tânăr rege de doar 20 de ani să îngenuncheze cel mai mare imperiu al vremii sale? Secretul lui Alexandru cel Mare a stat în geniul său strategic și în perfecționarea unei arme moștenite de la tatăl său, Filip al II-lea: falanga macedoneană.\n\n![Albrecht Altdorfer, „Bătălia lui Alexandru la Issus”, 1529 (detaliu), domeniu public, Wikimedia Commons](assets/articole/batalia-issus-v.webp)\n\nSpre deosebire de formațiile clasice grecești, soldații lui Alexandru erau înarmați cu o suliță uriașă numită sarissa, care avea o lungime cuprinsă între 4 și 6 metri. Organizați în blocuri compacte de câte 256 de oameni, primele cinci rânduri își îndreptau sulițele orizontal spre inamic, creând un zid impenetrabil de vârfuri ascuțite. În timp ce falanga bloca și măcina centrul armatei persane, Alexandru folosea cavaleria de elită pentru a lansa atacuri fulgerătoare și decisive direct în flancurile vulnerabile ale adversarului. Această tactică i-a adus victorii legendare la Issus și Gaugamela, transformându-l într-unul dintre cei mai mari cuceritori din istoria lumii.",
+    "imagine": "assets/articole/alexandru-mozaic-v.webp",
     "autor": "DEMO",
     "created_at": "2026-07-09T19:49:19.75049+00:00",
     "categorie": "Antichitate",
@@ -46,14 +32,16 @@
     "vizualizari": 2,
     "status": "publicat",
     "publicat_la": "2026-07-09T19:49:19.75049+00:00",
-    "actualizat_la": "2026-07-09T19:49:19.75049+00:00",
+    "actualizat_la": "2026-12-25T19:02:19.55236+00:00",
     "descriere": null,
-    "rezumat": "Cum a reușit un tânăr rege de doar 20 de ani să îngenuncheze cel mai mare imperiu al vremii sale? Secretul lui Alexandru cel Mare a stat în geniul său strategic și în perfecționarea unei arme moștenite de la tatăl său, Filip al II-lea: falanga macedoneană. Spr"
+    "rezumat": "Cum a reușit un tânăr rege de doar 20 de ani să îngenuncheze cel mai mare imperiu al vremii sale? Secretul lui Alexandru cel Mare a stat în geniul său strategic și în perfecționarea unei arme moștenite de la tatăl său, Filip al II-lea: falanga macedoneană. ![A",
+    "sursa_imagine": "Mozaicul lui Alexandru, Pompeii (detaliu), domeniu public, Wikimedia Commons",
+    "focalizare": "38% 40%"
    },
    {
     "titlu": "Industrializarea și Ascensiunea Marilor Orașe Europene",
-    "continut": "Secolul al XIX-lea a transformat complet fața omenirii odată cu declanșarea Revoluției Industriale. Trecerea de la o economie agrară, bazată pe munca manuală în sate, la o producție de masă concentrată în fabrici a redesenat harta demografică a Europei.\n\nInvenția mașinii cu abur a lui James Watt a fost motorul acestei schimbări. Fabricile de textile, minele de cărbune și noile rețele de căi ferate au creat milioane de locuri de muncă, atrăgând populația rurală către centrele urbane în plină dezvoltare. Orașe precum Londra, Manchester sau Paris și-au triplat populația în doar câteva decenii. Acest fenomen masiv de urbanizare a adus însă și provocări uriașe: cartiere muncitorești supraaglomerate, lipsa condițiilor sanitare și apariția unei noi clase sociale — proletariatul. Cu toate acestea, perioada a pus bazele lumii tehnologice și interconectate în care trăim astăzi.",
-    "imagine": "https://vkulkgccczdvvjweduos.supabase.co/storage/v1/object/public/imagini-articole/articole/0.8173646110718722.avif",
+    "continut": "Secolul al XIX-lea a transformat complet fața omenirii odată cu declanșarea Revoluției Industriale. Trecerea de la o economie agrară, bazată pe munca manuală în sate, la o producție de masă concentrată în fabrici a redesenat harta demografică a Europei.\n\n![Philipp Jakob Loutherbourg, „Coalbrookdale noaptea”, 1801, domeniu public, Wikimedia Commons](assets/articole/coalbrookdale-v.webp)\n\nInvenția mașinii cu abur a lui James Watt a fost motorul acestei schimbări. Fabricile de textile, minele de cărbune și noile rețele de căi ferate au creat milioane de locuri de muncă, atrăgând populația rurală către centrele urbane în plină dezvoltare. Orașe precum Londra, Manchester sau Paris și-au triplat populația în doar câteva decenii. Acest fenomen masiv de urbanizare a adus însă și provocări uriașe: cartiere muncitorești supraaglomerate, lipsa condițiilor sanitare și apariția unei noi clase sociale — proletariatul. Cu toate acestea, perioada a pus bazele lumii tehnologice și interconectate în care trăim astăzi.",
+    "imagine": "assets/articole/gara-saint-lazare-v.webp",
     "autor": "DEMO",
     "created_at": "2026-07-09T19:46:47.354751+00:00",
     "categorie": "Istoria Modernă",
@@ -62,14 +50,16 @@
     "vizualizari": 3,
     "status": "publicat",
     "publicat_la": "2026-07-09T19:46:47.354751+00:00",
-    "actualizat_la": "2026-07-09T19:46:47.354751+00:00",
+    "actualizat_la": "2026-12-25T19:02:19.55236+00:00",
     "descriere": null,
-    "rezumat": "Secolul al XIX-lea a transformat complet fața omenirii odată cu declanșarea Revoluției Industriale. Trecerea de la o economie agrară, bazată pe munca manuală în sate, la o producție de masă concentrată în fabrici a redesenat harta demografică a Europei. Invenț"
+    "rezumat": "Secolul al XIX-lea a transformat complet fața omenirii odată cu declanșarea Revoluției Industriale. Trecerea de la o economie agrară, bazată pe munca manuală în sate, la o producție de masă concentrată în fabrici a redesenat harta demografică a Europei. ![Phil",
+    "sursa_imagine": "Claude Monet, „Gara Saint-Lazare”, 1877, domeniu public, Wikimedia Commons",
+    "focalizare": "55% 55%"
    },
    {
     "titlu": "Secretele Legiunilor Romane: Disciplină și Tehnologie",
-    "continut": "Imperiul Roman nu a fost construit doar pe curaj, ci pe o mașinărie militară perfect unsă. Succesul legiunilor romane s-a bazat pe o combinație unică de disciplină de fier, tactici revoluționare și inovații tehnologice avansate pentru acea vreme.\n\nFiecare soldat (legionar) era un profesionist extrem de bine antrenat, capabil să marșeze peste 30 de kilometri pe zi cărând o echipare completă de aproape 30 de kilograme. Însă adevărata forță a Romei stătea în tactica de grup. Faimoasa formație „țestoasă” (testudo), în care scuturile dreptunghiulare (scuta) erau unite pentru a forma un acoperiș impenetrabil împotriva săgeților, a permis romanilor să cucerească fortărețe considerate inexpugnabile. Pe lângă armament, geniul ingineresc a transformat armata: podurile ridicate în timp record și castrele fortificate construite la sfârșitul fiecărei zile de marș au asigurat dominanța Romei timp de secole.",
-    "imagine": "https://vkulkgccczdvvjweduos.supabase.co/storage/v1/object/public/imagini-articole/articole/0.7835035240545845.avif",
+    "continut": "Imperiul Roman nu a fost construit doar pe curaj, ci pe o mașinărie militară perfect unsă. Succesul legiunilor romane s-a bazat pe o combinație unică de disciplină de fier, tactici revoluționare și inovații tehnologice avansate pentru acea vreme.\n\n![Artilerie romană pe car, relief de pe Columna lui Traian, domeniu public, Wikimedia Commons](assets/articole/coloana-traian-v.webp)\n\nFiecare soldat (legionar) era un profesionist extrem de bine antrenat, capabil să marșeze peste 30 de kilometri pe zi cărând o echipare completă de aproape 30 de kilograme. Însă adevărata forță a Romei stătea în tactica de grup. Faimoasa formație „țestoasă” (testudo), în care scuturile dreptunghiulare (scuta) erau unite pentru a forma un acoperiș impenetrabil împotriva săgeților, a permis romanilor să cucerească fortărețe considerate inexpugnabile. Pe lângă armament, geniul ingineresc a transformat armata: podurile ridicate în timp record și castrele fortificate construite la sfârșitul fiecărei zile de marș au asigurat dominanța Romei timp de secole.",
+    "imagine": "assets/articole/legiuni-testudo-v.webp",
     "autor": "DEMO",
     "created_at": "2026-07-09T19:44:52.71186+00:00",
     "categorie": "Antichitate",
@@ -78,12 +68,30 @@
     "vizualizari": 3,
     "status": "publicat",
     "publicat_la": "2026-07-09T19:44:52.71186+00:00",
-    "actualizat_la": "2026-07-09T19:44:52.71186+00:00",
+    "actualizat_la": "2026-12-25T19:02:19.55236+00:00",
     "descriere": null,
-    "rezumat": "Imperiul Roman nu a fost construit doar pe curaj, ci pe o mașinărie militară perfect unsă. Succesul legiunilor romane s-a bazat pe o combinație unică de disciplină de fier, tactici revoluționare și inovații tehnologice avansate pentru acea vreme. Fiecare solda"
+    "rezumat": "Imperiul Roman nu a fost construit doar pe curaj, ci pe o mașinărie militară perfect unsă. Succesul legiunilor romane s-a bazat pe o combinație unică de disciplină de fier, tactici revoluționare și inovații tehnologice avansate pentru acea vreme. ![Artilerie r",
+    "sursa_imagine": "Foto: Neil Carey, reconstituire a formației testudo, CC BY-SA 2.0, Wikimedia Commons",
+    "focalizare": "50% 45%"
    }
   ],
   "categorii": [
+   {
+    "id": 33,
+    "nume": "Personalități istorice"
+   },
+   {
+    "id": 32,
+    "nume": "Istorie contemporană"
+   },
+   {
+    "id": 31,
+    "nume": "Istoria Universală"
+   },
+   {
+    "id": 30,
+    "nume": "Evul Mediu"
+   },
    {
     "id": 25,
     "nume": "DEMO"
